@@ -617,6 +617,54 @@ const CATEGORIES = ["Tous","EC2","S3","VPC","Lambda","RDS","Containers","CloudFr
 const CAT_ICONS = { "Tous":"🌐", "EC2":"🖥️", "S3":"🗄️", "VPC":"🔒", "Lambda":"⚡", "RDS":"🛢️", "Containers":"📦", "CloudFront":"🚀", "SQS/SNS":"📨", "Route53":"🌍", "IAM":"👤", "Security":"🛡️", "Billing":"💰", "Monitoring":"📊", "Well-Architected":"🏛️", "Global Infrastructure":"🗺️", "Migration":"🔄", "Autres Services":"⚙️" };
 
 // ============================================================
+// EXAM MODE — CONSTANTES
+// ============================================================
+const DOMAIN_MAP = {
+  "Cloud Concepts":              ["Global Infrastructure", "Well-Architected", "Autres Services"],
+  "Security & Compliance":       ["Security", "IAM"],
+  "Cloud Technology & Services": ["EC2", "S3", "VPC", "Lambda", "RDS", "Containers", "CloudFront", "SQS/SNS", "Route53", "Monitoring", "Migration"],
+  "Billing & Support":           ["Billing"]
+};
+
+const DOMAIN_COUNTS = {
+  "Cloud Concepts": 16,
+  "Security & Compliance": 19,
+  "Cloud Technology & Services": 22,
+  "Billing & Support": 8
+};
+
+const EXAM_STATE_KEY = "aws_exam_inprogress_v1";
+
+let examState = null;
+let examTimer = null;
+
+function saveExamState(state) {
+  try { localStorage.setItem(EXAM_STATE_KEY, JSON.stringify(state)); } catch(e) {}
+}
+
+function loadExamState() {
+  try {
+    const s = localStorage.getItem(EXAM_STATE_KEY);
+    return s ? JSON.parse(s) : null;
+  } catch(e) { return null; }
+}
+
+function clearExamState() {
+  localStorage.removeItem(EXAM_STATE_KEY);
+}
+
+function selectExamQuestions() {
+  const selected = [];
+  Object.entries(DOMAIN_MAP).forEach(([domain, cats]) => {
+    const pool = allQuestions.filter(q => cats.includes(q.category));
+    const shuffled = [...pool].sort(() => Math.random() - 0.5);
+    const count = Math.min(DOMAIN_COUNTS[domain], shuffled.length);
+    shuffled.slice(0, count).forEach(q => selected.push({ ...q, _domain: domain }));
+  });
+  return selected.sort(() => Math.random() - 0.5);
+}
+
+// ============================================================
 // STATE
 // ============================================================
 let allQuestions = [...BASE_QUESTIONS];
