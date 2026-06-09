@@ -907,6 +907,37 @@ function renderExamResults(session) {
   `;
 }
 
+function reviewExamErrors(wrongAnswers) {
+  document.getElementById('exam-container').innerHTML = `
+    <div class="review-header">
+      <div>
+        <div class="review-title">📖 Erreurs de l'examen</div>
+        <div class="review-count">${wrongAnswers.length} question(s) ratée(s)</div>
+      </div>
+      <button class="restart-btn outline" onclick="renderExamResults(window._lastExamSession)" style="font-size:0.85rem;padding:8px 14px;">← Retour résultats</button>
+    </div>
+    ${wrongAnswers.map((q, i) => `
+      <div class="review-card">
+        <div class="review-q-header">
+          <span class="review-qnum">Q${i + 1}</span>
+          <span class="review-question">${q.question}</span>
+        </div>
+        <div class="review-options">
+          ${q.options.map((opt, j) => `
+            <div class="review-option ${j === q.correct ? 'correct-ans' : ''}">
+              <span>${String.fromCharCode(65 + j)}</span> ${opt}
+              ${j === q.userAnswer && j !== q.correct ? ' ← ta réponse' : ''}
+              ${j === q.correct ? ' ✓' : ''}
+            </div>`).join('')}
+        </div>
+        <div class="review-explanation"><strong>Explication</strong> ${q.explanation}</div>
+      </div>`).join('')}
+    <div style="text-align:center;margin-top:20px;">
+      <button class="restart-btn" onclick="startExam()">🔄 Nouvel examen</button>
+    </div>
+  `;
+}
+
 // ============================================================
 // STATE
 // ============================================================
@@ -1355,7 +1386,7 @@ function renderHistory() {
               <div class="lbl" style="color:${col}">${s.score}/${s.total}</div>
             </div>
             <div class="session-info">
-              <div class="session-date">${d}</div>
+              <div class="session-date">${d}${s.exam ? '<span style="font-size:0.72rem;padding:2px 8px;border-radius:10px;background:rgba(255,153,0,0.15);color:var(--accent);border:1px solid rgba(255,153,0,0.4);font-weight:700;margin-left:8px;">🎓 EXAM</span>' : ''}</div>
               <div class="session-meta">${catLabel} · ${s.total} questions · ✅ ${okCount} correctes · ❌ ${koCount} fausses</div>
             </div>
             <span class="session-toggle" id="tog-${idx}">▼</span>
