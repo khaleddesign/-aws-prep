@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS Cloud Practitioner CLF-C02 — QCM Dynamique</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #1a1d27;
+    --surface2: #22263a;
+    --border: #2e3350;
+    --accent: #ff9900;
+    --accent2: #232f3e;
+    --text: #e8eaf0;
+    --muted: #8891a8;
+    --green: #22c55e;
+    --red: #ef4444;
+    --green-bg: rgba(34,197,94,0.12);
+    --red-bg: rgba(239,68,68,0.12);
+    --blue: #3b82f6;
+    --blue-bg: rgba(59,130,246,0.12);
+    --radius: 12px;
+    --shadow: 0 4px 24px rgba(0,0,0,0.4);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.6; }
+
+  header { background: var(--accent2); border-bottom: 2px solid var(--accent); padding: 0 24px; display: flex; align-items: center; justify-content: space-between; height: 64px; position: sticky; top: 0; z-index: 100; }
+  .logo { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.1rem; color: var(--accent); }
+  .logo-icon { width: 36px; height: 36px; background: var(--accent); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+  .header-nav { display: flex; gap: 8px; }
+  .nav-btn { background: transparent; border: 1px solid var(--border); color: var(--text); padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 0.88rem; font-weight: 500; transition: all 0.2s; display: flex; align-items: center; gap: 6px; }
+  .nav-btn:hover, .nav-btn.active { background: var(--accent); border-color: var(--accent); color: #000; }
+
+  main { max-width: 880px; margin: 0 auto; padding: 28px 16px 80px; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* FILTER BAR */
+  .filter-wrap { margin-bottom: 20px; }
+  .filter-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px; }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 7px; }
+  .filter-btn { background: var(--surface); border: 1px solid var(--border); color: var(--muted); padding: 5px 13px; border-radius: 20px; cursor: pointer; font-size: 0.81rem; font-weight: 500; transition: all 0.2s; }
+  .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .filter-btn.active { background: var(--accent); border-color: var(--accent); color: #000; font-weight: 700; }
+
+  /* QUIZ SIZE SELECTOR */
+  .quiz-config { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
+  .config-label { font-size: 0.85rem; color: var(--muted); }
+  .size-btn { background: var(--surface); border: 1px solid var(--border); color: var(--muted); padding: 5px 14px; border-radius: 8px; cursor: pointer; font-size: 0.83rem; font-weight: 600; transition: all 0.2s; }
+  .size-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .size-btn.active { background: var(--accent); border-color: var(--accent); color: #000; }
+  .total-available { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+
+  /* QUIZ HEADER */
+  .quiz-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .quiz-meta { display: flex; align-items: center; gap: 16px; }
+  .quiz-counter { font-size: 0.88rem; color: var(--muted); }
+  .quiz-score-live { font-size: 0.88rem; color: var(--accent); font-weight: 600; }
+  .quiz-category-badge { font-size: 0.75rem; padding: 3px 10px; border-radius: 12px; background: var(--blue-bg); color: var(--blue); border: 1px solid rgba(59,130,246,0.3); font-weight: 600; }
+  .progress-bar-wrap { background: var(--surface); border-radius: 4px; height: 6px; margin-bottom: 24px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; background: var(--accent); border-radius: 4px; transition: width 0.4s ease; }
+
+  .question-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; margin-bottom: 16px; box-shadow: var(--shadow); }
+  .question-text { font-size: 1.08rem; font-weight: 600; color: var(--text); margin-bottom: 22px; line-height: 1.7; }
+  .options-grid { display: flex; flex-direction: column; gap: 10px; }
+  .option-btn { background: var(--surface2); border: 1.5px solid var(--border); color: var(--text); padding: 13px 18px; border-radius: 10px; cursor: pointer; text-align: left; font-size: 0.94rem; transition: all 0.2s; display: flex; align-items: flex-start; gap: 12px; line-height: 1.5; }
+  .option-btn:hover:not(:disabled) { border-color: var(--accent); background: rgba(255,153,0,0.08); }
+  .option-letter { min-width: 26px; height: 26px; border-radius: 6px; background: var(--border); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.82rem; color: var(--muted); flex-shrink: 0; transition: all 0.2s; }
+  .option-btn.correct { border-color: var(--green); background: var(--green-bg); color: var(--green); }
+  .option-btn.correct .option-letter { background: var(--green); color: #000; }
+  .option-btn.wrong { border-color: var(--red); background: var(--red-bg); color: var(--red); }
+  .option-btn.wrong .option-letter { background: var(--red); color: #fff; }
+  .option-btn:disabled { cursor: default; }
+
+  .explanation-box { background: var(--surface2); border-left: 4px solid var(--accent); border-radius: 0 10px 10px 0; padding: 16px 20px; margin-top: 18px; font-size: 0.91rem; color: var(--text); line-height: 1.7; animation: fadeIn 0.3s ease; }
+  .explanation-box strong { color: var(--accent); display: block; margin-bottom: 6px; font-size: 0.83rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .next-btn { margin-top: 18px; background: var(--accent); color: #000; border: none; padding: 13px 30px; border-radius: 10px; font-size: 0.97rem; font-weight: 700; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 8px; animation: fadeIn 0.3s ease; }
+  .next-btn:hover { background: #ffad33; transform: translateY(-1px); }
+
+  /* SCORE */
+  .score-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 48px 32px; text-align: center; box-shadow: var(--shadow); }
+  .score-circle { width: 140px; height: 140px; border-radius: 50%; margin: 0 auto 28px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 6px solid var(--accent); }
+  .score-number { font-size: 2.8rem; font-weight: 800; color: var(--accent); line-height: 1; }
+  .score-pct { font-size: 1rem; color: var(--muted); margin-top: 2px; }
+  .score-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 8px; }
+  .score-subtitle { color: var(--muted); margin-bottom: 28px; font-size: 0.92rem; }
+  .score-badges { display: flex; justify-content: center; gap: 20px; margin-bottom: 32px; flex-wrap: wrap; }
+  .score-badge { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 24px; text-align: center; min-width: 90px; }
+  .score-badge .val { font-size: 1.8rem; font-weight: 800; }
+  .score-badge .lbl { font-size: 0.78rem; color: var(--muted); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .score-badge.good .val { color: var(--green); }
+  .score-badge.bad .val { color: var(--red); }
+  .restart-btn { background: var(--accent); color: #000; border: none; padding: 13px 36px; border-radius: 10px; font-size: 0.97rem; font-weight: 700; cursor: pointer; transition: all 0.2s; margin: 0 6px; }
+  .restart-btn:hover { background: #ffad33; }
+  .restart-btn.outline { background: transparent; border: 1.5px solid var(--accent); color: var(--accent); }
+  .restart-btn.outline:hover { background: rgba(255,153,0,0.1); }
+
+  /* REVIEW */
+  .review-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
+  .review-title { font-size: 1.3rem; font-weight: 700; }
+  .review-count { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
+  .review-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; margin-bottom: 14px; transition: border-color 0.2s; }
+  .review-card:hover { border-color: var(--accent); }
+  .review-q-header { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+  .review-qnum { font-size: 0.76rem; color: var(--muted); font-weight: 600; padding: 2px 8px; background: var(--surface2); border-radius: 6px; flex-shrink: 0; white-space: nowrap; }
+  .review-question { font-weight: 600; font-size: 0.97rem; line-height: 1.6; flex: 1; }
+  .review-options { display: flex; flex-direction: column; gap: 7px; margin-bottom: 12px; }
+  .review-option { padding: 9px 14px; border-radius: 8px; font-size: 0.88rem; border: 1.5px solid var(--border); background: var(--surface2); display: flex; gap: 10px; align-items: flex-start; }
+  .review-option.correct-ans { border-color: var(--green); background: var(--green-bg); color: var(--green); font-weight: 600; }
+  .review-explanation { font-size: 0.86rem; color: var(--muted); border-left: 3px solid var(--accent); padding-left: 12px; line-height: 1.65; }
+
+  /* MODAL */
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 200; align-items: center; justify-content: center; padding: 16px; }
+  .modal-overlay.open { display: flex; }
+  .modal { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; width: 100%; max-width: 640px; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.6); animation: fadeIn 0.2s ease; }
+  .modal-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 22px; color: var(--accent); display: flex; align-items: center; gap: 10px; }
+  .form-group { margin-bottom: 16px; }
+  .form-label { display: block; font-size: 0.81rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 7px; }
+  .form-input, .form-select, .form-textarea { width: 100%; background: var(--surface2); border: 1.5px solid var(--border); color: var(--text); padding: 10px 14px; border-radius: 8px; font-size: 0.94rem; font-family: inherit; transition: border-color 0.2s; outline: none; }
+  .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--accent); }
+  .form-textarea { resize: vertical; min-height: 80px; }
+  .form-select option { background: var(--surface2); }
+  .option-inputs { display: flex; flex-direction: column; gap: 8px; }
+  .option-input-row { display: flex; gap: 8px; align-items: center; }
+  .option-letter-label { width: 28px; height: 28px; background: var(--border); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.81rem; color: var(--muted); flex-shrink: 0; }
+  .correct-radio { accent-color: var(--accent); width: 18px; height: 18px; cursor: pointer; flex-shrink: 0; }
+  .modal-actions { display: flex; gap: 12px; margin-top: 22px; justify-content: flex-end; }
+  .btn-save { background: var(--accent); color: #000; border: none; padding: 11px 26px; border-radius: 8px; font-size: 0.94rem; font-weight: 700; cursor: pointer; transition: all 0.2s; }
+  .btn-save:hover { background: #ffad33; }
+  .btn-cancel { background: transparent; border: 1.5px solid var(--border); color: var(--muted); padding: 11px 18px; border-radius: 8px; font-size: 0.94rem; cursor: pointer; transition: all 0.2s; }
+  .btn-cancel:hover { border-color: var(--red); color: var(--red); }
+
+  .toast { position: fixed; bottom: 28px; right: 28px; background: var(--green); color: #000; padding: 13px 20px; border-radius: 10px; font-weight: 600; font-size: 0.91rem; z-index: 300; display: none; animation: slideUp 0.3s ease; box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+  @keyframes slideUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+  .empty-state { text-align: center; padding: 60px 20px; color: var(--muted); }
+  .empty-state .icon { font-size: 3rem; margin-bottom: 16px; }
+
+  /* ===== LEVELS ===== */
+  .level-row { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+  .level-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap; }
+  .lv-btn { padding: 5px 14px; border-radius: 20px; border: 2px solid; cursor: pointer; font-size: 0.81rem; font-weight: 700; transition: all 0.2s; background: transparent; }
+  .lv-btn[data-lv="0"] { border-color: var(--border); color: var(--muted); }
+  .lv-btn[data-lv="0"].active { background: var(--surface2); border-color: var(--text); color: var(--text); }
+  .lv-btn[data-lv="1"] { border-color: #22c55e; color: #22c55e; }
+  .lv-btn[data-lv="1"].active { background: rgba(34,197,94,0.15); }
+  .lv-btn[data-lv="2"] { border-color: #f59e0b; color: #f59e0b; }
+  .lv-btn[data-lv="2"].active { background: rgba(245,158,11,0.15); }
+  .lv-btn[data-lv="3"] { border-color: #ef4444; color: #ef4444; }
+  .lv-btn[data-lv="3"].active { background: rgba(239,68,68,0.15); }
+
+  .lv-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem; font-weight: 700; padding: 2px 10px; border-radius: 12px; border: 1.5px solid; }
+  .lv-badge.lv1 { color: #22c55e; border-color: rgba(34,197,94,0.4); background: rgba(34,197,94,0.1); }
+  .lv-badge.lv2 { color: #f59e0b; border-color: rgba(245,158,11,0.4); background: rgba(245,158,11,0.1); }
+  .lv-badge.lv3 { color: #ef4444; border-color: rgba(239,68,68,0.4); background: rgba(239,68,68,0.1); }
+
+  .onboard-banner { background: linear-gradient(135deg,#1a2640 0%,#232f3e 100%); border: 1px solid var(--accent); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 22px; display: flex; align-items: flex-start; gap: 14px; }
+  .onboard-icon { font-size: 1.8rem; flex-shrink: 0; line-height: 1; }
+  .onboard-title { font-weight: 700; font-size: 0.97rem; color: var(--accent); margin-bottom: 5px; }
+  .onboard-text { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+  .onboard-close { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 1.1rem; margin-left: auto; flex-shrink: 0; padding: 0; line-height: 1; }
+  .onboard-close:hover { color: var(--text); }
+
+  .kbd-hint { font-size: 0.75rem; color: var(--muted); margin-top: 10px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; opacity: 0.7; }
+  .kbd { background: var(--surface2); border: 1px solid var(--border); border-bottom: 2px solid var(--border); border-radius: 4px; padding: 1px 6px; font-family: monospace; font-size: 0.73rem; color: var(--text); }
+
+  .question-card { animation: slideIn 0.22s ease; }
+  @keyframes slideIn { from { opacity:0; transform:translateX(14px); } to { opacity:1; transform:translateX(0); } }
+
+  /* ===== HISTORIQUE ===== */
+  .hist-top-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 28px; }
+  .hist-stat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 16px; text-align: center; }
+  .hist-stat .val { font-size: 1.9rem; font-weight: 800; color: var(--accent); line-height: 1; }
+  .hist-stat .lbl { font-size: 0.76rem; color: var(--muted); margin-top: 5px; text-transform: uppercase; letter-spacing: 0.04em; }
+
+  .section-title { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+
+  /* Points faibles */
+  .weakness-grid { display: flex; flex-direction: column; gap: 10px; margin-bottom: 32px; }
+  .weakness-row { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px; display: flex; align-items: center; gap: 14px; }
+  .weakness-cat { font-size: 0.88rem; font-weight: 600; min-width: 150px; flex-shrink: 0; }
+  .weakness-bar-wrap { flex: 1; background: var(--surface2); border-radius: 4px; height: 8px; overflow: hidden; }
+  .weakness-bar-fill { height: 100%; border-radius: 4px; transition: width 0.6s ease; }
+  .weakness-pct { font-size: 0.88rem; font-weight: 700; min-width: 44px; text-align: right; }
+  .weakness-count { font-size: 0.78rem; color: var(--muted); min-width: 60px; text-align: right; }
+
+  /* Questions les plus ratées */
+  .missed-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin-bottom: 10px; display: flex; align-items: flex-start; gap: 14px; }
+  .missed-count-badge { min-width: 46px; height: 46px; border-radius: 10px; background: var(--red-bg); border: 1.5px solid var(--red); display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; }
+  .missed-count-badge .n { font-size: 1.2rem; font-weight: 800; color: var(--red); line-height: 1; }
+  .missed-count-badge .l { font-size: 0.65rem; color: var(--red); }
+  .missed-body { flex: 1; }
+  .missed-q { font-size: 0.9rem; font-weight: 600; line-height: 1.5; margin-bottom: 4px; }
+  .missed-cat { font-size: 0.76rem; padding: 2px 8px; border-radius: 10px; background: var(--blue-bg); color: var(--blue); border: 1px solid rgba(59,130,246,0.3); font-weight: 600; display: inline-block; }
+
+  /* Liste des sessions */
+  .session-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 12px; overflow: hidden; }
+  .session-header { padding: 16px 20px; display: flex; align-items: center; gap: 14px; cursor: pointer; transition: background 0.15s; }
+  .session-header:hover { background: var(--surface2); }
+  .session-score-circle { width: 52px; height: 52px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; border: 3px solid; }
+  .session-score-circle .pct { font-size: 1rem; font-weight: 800; line-height: 1; }
+  .session-score-circle .lbl { font-size: 0.58rem; }
+  .session-info { flex: 1; }
+  .session-date { font-weight: 600; font-size: 0.92rem; }
+  .session-meta { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+  .session-toggle { font-size: 0.78rem; color: var(--muted); transition: transform 0.2s; }
+  .session-toggle.open { transform: rotate(180deg); }
+  .session-details { display: none; border-top: 1px solid var(--border); padding: 16px 20px; background: var(--surface2); }
+  .session-details.open { display: block; }
+  .session-q-list { display: flex; flex-direction: column; gap: 6px; }
+  .session-q-item { display: flex; align-items: flex-start; gap: 10px; font-size: 0.84rem; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border); }
+  .session-q-item.ok { border-color: rgba(34,197,94,0.3); background: var(--green-bg); }
+  .session-q-item.ko { border-color: rgba(239,68,68,0.3); background: var(--red-bg); }
+  .session-q-icon { flex-shrink: 0; margin-top: 1px; }
+
+  .hist-clear-btn { background: transparent; border: 1.5px solid var(--red); color: var(--red); padding: 8px 18px; border-radius: 8px; font-size: 0.83rem; cursor: pointer; font-weight: 600; transition: all 0.2s; }
+  .hist-clear-btn:hover { background: var(--red-bg); }
+
+  /* Graphique progression */
+  .progress-chart-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 28px; }
+  .chart-bars { display: flex; align-items: flex-end; gap: 5px; height: 80px; }
+  .chart-bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: default; }
+  .chart-bar { width: 100%; border-radius: 4px 4px 0 0; min-height: 4px; transition: opacity 0.2s; position: relative; }
+  .chart-bar:hover { opacity: 0.8; }
+  .chart-bar-lbl { font-size: 0.62rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; text-align: center; }
+  .chart-no-data { text-align: center; color: var(--muted); font-size: 0.88rem; padding: 20px 0; }
+
+  @media (max-width: 600px) {
+    .hist-top-stats { grid-template-columns: repeat(2, 1fr); }
+    .weakness-cat { min-width: 110px; }
+  }
+
+  @media (max-width: 600px) {
+    header { padding: 0 12px; }
+    .logo span { display: none; }
+    .nav-btn span { display: none; }
+    main { padding: 16px 10px 60px; }
+    .question-card { padding: 18px; }
+    .score-card { padding: 28px 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">☁️</div>
+    <span>AWS CLF-C02 Prep</span>
+  </div>
+  <nav class="header-nav">
+    <button class="nav-btn active" id="btn-quiz" onclick="showSection('quiz')">🎯 <span>Quiz</span></button>
+    <button class="nav-btn" id="btn-history" onclick="showSection('history')">📈 <span>Historique</span></button>
+    <button class="nav-btn" id="btn-review" onclick="showSection('review')">📖 <span>Révision</span></button>
+    <button class="nav-btn" id="btn-add" onclick="openModal()">➕ <span>Ajouter</span></button>
+  </nav>
+</header>
+
+<main>
+  <div class="section active" id="section-quiz">
+    <div id="onboard-banner-wrap"></div>
+    <div class="filter-wrap">
+      <div class="filter-label">Catégorie</div>
+      <div class="filter-bar" id="filter-bar"></div>
+    </div>
+    <div class="level-row">
+      <span class="level-label">Niveau :</span>
+      <button class="lv-btn active" data-lv="0" onclick="setLevel(0)">🌐 Tous</button>
+      <button class="lv-btn" data-lv="1" onclick="setLevel(1)">🟢 Débutant</button>
+      <button class="lv-btn" data-lv="2" onclick="setLevel(2)">🟡 Intermédiaire</button>
+      <button class="lv-btn" data-lv="3" onclick="setLevel(3)">🔴 Avancé</button>
+    </div>
+    <div class="quiz-config">
+      <span class="config-label">Questions par session :</span>
+      <button class="size-btn" data-size="10" onclick="setSize(10)">10</button>
+      <button class="size-btn active" data-size="20" onclick="setSize(20)">20</button>
+      <button class="size-btn" data-size="30" onclick="setSize(30)">30</button>
+      <button class="size-btn" data-size="999" onclick="setSize(999)">Tout</button>
+      <span class="total-available" id="total-avail"></span>
+    </div>
+    <div id="quiz-container"></div>
+  </div>
+
+  <div class="section" id="section-history">
+    <div id="history-container"></div>
+  </div>
+
+  <div class="section" id="section-review">
+    <div class="review-header">
+      <div>
+        <div class="review-title">📖 Mode Révision</div>
+        <div class="review-count" id="review-count"></div>
+      </div>
+      <div class="filter-bar" id="filter-bar-review"></div>
+    </div>
+    <div id="review-container"></div>
+  </div>
+</main>
+
+<div class="modal-overlay" id="modal-overlay" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <div class="modal-title">➕ Ajouter une question</div>
+    <div class="form-group">
+      <label class="form-label">Catégorie</label>
+      <select class="form-select" id="new-category"></select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Question</label>
+      <textarea class="form-textarea" id="new-question" placeholder="Saisissez la question..."></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Options — cochez ✓ la bonne réponse</label>
+      <div class="option-inputs">
+        <div class="option-input-row"><div class="option-letter-label">A</div><input class="form-input" id="opt-0" placeholder="Option A"><input type="radio" name="correct-opt" value="0" class="correct-radio" title="Bonne réponse"></div>
+        <div class="option-input-row"><div class="option-letter-label">B</div><input class="form-input" id="opt-1" placeholder="Option B"><input type="radio" name="correct-opt" value="1" class="correct-radio" title="Bonne réponse"></div>
+        <div class="option-input-row"><div class="option-letter-label">C</div><input class="form-input" id="opt-2" placeholder="Option C"><input type="radio" name="correct-opt" value="2" class="correct-radio" title="Bonne réponse"></div>
+        <div class="option-input-row"><div class="option-letter-label">D</div><input class="form-input" id="opt-3" placeholder="Option D"><input type="radio" name="correct-opt" value="3" class="correct-radio" title="Bonne réponse"></div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Explication</label>
+      <textarea class="form-textarea" id="new-explanation" placeholder="Expliquez pourquoi cette réponse est correcte..."></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Annuler</button>
+      <button class="btn-save" onclick="saveQuestion()">💾 Sauvegarder</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================
+// BASE DE QUESTIONS (100 questions AWS CLF-C02)
+// ============================================================
+const BASE_QUESTIONS = [
+
+// ===== EC2 =====
+{ id:1, level:1, category:"EC2", question:"Qu'est-ce qu'Amazon EC2 (Elastic Compute Cloud) ?", options:["Un service de stockage d'objets dans le cloud","Un service qui fournit des serveurs virtuels redimensionnables dans le cloud","Un service de base de données relationnelle géré","Un service de livraison de contenu (CDN)"], correct:1, explanation:"Amazon EC2 fournit des instances (serveurs virtuels) dans le cloud AWS. Il permet de lancer des machines virtuelles avec différents types d'instances, systèmes d'exploitation et configurations. 'Elastic' signifie que la capacité peut être augmentée ou réduite rapidement selon les besoins." },
+
+{ id:2, level:1, category:"EC2", question:"Quel modèle de tarification EC2 offre le plus de flexibilité sans engagement, idéal pour des workloads imprévisibles ?", options:["Reserved Instances","Spot Instances","On-Demand Instances","Dedicated Hosts"], correct:2, explanation:"Les instances On-Demand permettent de payer à l'heure ou à la seconde sans engagement à long terme. Elles sont parfaites pour les applications avec des workloads irréguliers ou imprévisibles. Inconvénient : c'est le tarif le plus élevé parmi les options EC2." },
+
+{ id:3, level:2, category:"EC2", question:"Vous avez un traitement batch tolérant aux interruptions. Quel modèle EC2 peut réduire les coûts jusqu'à 90% par rapport à On-Demand ?", options:["Reserved Instances 1 an","Spot Instances","On-Demand Instances","Dedicated Hosts"], correct:1, explanation:"Les Spot Instances utilisent la capacité EC2 non utilisée d'AWS à des prix très réduits (jusqu'à 90% moins cher que On-Demand). AWS peut récupérer l'instance avec un préavis de 2 minutes. Idéales pour : traitement batch, data analytics, calculs distribués, workloads flexibles." },
+
+{ id:4, level:3, category:"EC2", question:"Un client s'engage à utiliser 10 $/h de ressources compute AWS pendant 1 an. Quel type de tarification s'applique ?", options:["Dedicated Instances","On-Demand Instances","Savings Plans","Reserved Instances"], correct:2, explanation:"Les Savings Plans offrent des économies jusqu'à 72% en échange d'un engagement de consommation ($/heure) sur 1 ou 3 ans. Plus flexibles que les Reserved Instances car ils s'appliquent à différents types d'instances, familles, régions et même à Lambda et Fargate." },
+
+{ id:5, level:3, category:"EC2", question:"Une entreprise a des exigences de conformité stipulant que ses instances EC2 ne doivent pas partager le matériel physique avec d'autres clients AWS. Quelle option utiliser ?", options:["Reserved Instances","Spot Instances","Placement Groups","Dedicated Hosts"], correct:3, explanation:"Les Dedicated Hosts sont des serveurs physiques dédiés exclusivement à votre compte AWS. Ils permettent d'utiliser vos licences logicielles existantes (BYOL) et de répondre aux exigences de conformité strictes. C'est l'option la plus coûteuse." },
+
+{ id:6, level:2, category:"EC2", question:"Quel service AWS ajuste automatiquement le nombre d'instances EC2 selon la demande pour maintenir la performance et optimiser les coûts ?", options:["AWS Elastic Load Balancing","AWS Auto Scaling","Amazon CloudWatch","AWS Fargate"], correct:1, explanation:"AWS Auto Scaling surveille en permanence les applications et ajuste automatiquement la capacité pour maintenir des performances prévisibles au coût le plus bas. Il peut scaler out (ajouter des instances) lors des pics de charge et scaler in (réduire les instances) quand la demande baisse." },
+
+{ id:7, level:1, category:"EC2", question:"Quel service AWS distribue automatiquement le trafic entrant sur plusieurs cibles (instances EC2, conteneurs, IPs) ?", options:["Amazon Route 53","AWS Global Accelerator","Elastic Load Balancing (ELB)","Amazon CloudFront"], correct:2, explanation:"Elastic Load Balancing répartit automatiquement le trafic entrant sur plusieurs cibles dans une ou plusieurs AZs. Il existe 3 types : Application Load Balancer (HTTP/HTTPS, niveau 7), Network Load Balancer (TCP/UDP, niveau 4), et Gateway Load Balancer (appliances réseau tierces)." },
+
+{ id:8, level:2, category:"EC2", question:"Quel type d'instance EC2 est optimisé pour les workloads nécessitant un accès rapide à de grandes quantités de données en mémoire RAM (ex: bases de données in-memory) ?", options:["Compute Optimized (C)","Storage Optimized (I, D)","Memory Optimized (R, X)","Accelerated Computing (P, G)"], correct:2, explanation:"Les instances Memory Optimized (familles R, X, z) sont conçues pour les workloads qui traitent de grands ensembles de données en mémoire. Cas d'usage : bases de données in-memory (Redis, Memcached), caches distribués, analyses en temps réel, bases de données relationnelles hautes performances." },
+
+{ id:9, level:3, category:"EC2", question:"Qu'est-ce qu'un placement group 'Cluster' dans EC2 ?", options:["Des instances réparties sur plusieurs AZs pour la haute disponibilité","Des instances regroupées dans une seule AZ pour une communication réseau à faible latence","Des instances réparties sur matériels distincts pour limiter les impacts d'une panne","Des instances avec adresses IP statiques fixes"], correct:1, explanation:"Un Cluster Placement Group regroupe les instances dans une même AZ sur du matériel réseau très proche. Cela fournit une faible latence et un haut débit réseau entre les instances (10 Gbps). Idéal pour les applications HPC nécessitant une communication nœud à nœud rapide. Risque : si le rack tombe, toutes les instances sont affectées." },
+
+{ id:10, level:3, category:"EC2", question:"Vous avez besoin d'instances EC2 pour une application critique qui tourne 24h/24, 365 jours/an pendant 3 ans. Quel modèle offre le meilleur rapport qualité-prix ?", options:["On-Demand Instances","Spot Instances","Reserved Instances 3 ans","Dedicated Hosts"], correct:2, explanation:"Les Reserved Instances (RI) offrent jusqu'à 72% de réduction par rapport aux On-Demand en échange d'un engagement de 1 ou 3 ans. Pour des charges stables et prévisibles sur 3 ans, c'est l'option la plus économique. Les RI peuvent être Standard (moins flexibles, plus économiques) ou Convertibles (échangeables, légèrement moins économiques)." },
+
+// ===== S3 =====
+{ id:11, level:1, category:"S3", question:"Quelle est la durabilité garantie d'Amazon S3 pour les objets stockés ?", options:["99.9% (trois neuf)","99.99% (quatre neuf)","99.999999999% (onze neuf)","99.9999999% (neuf neuf)"], correct:2, explanation:"Amazon S3 est conçu pour offrir une durabilité de 99.999999999% (11 neuf). S3 réplique automatiquement les données dans au minimum 3 Availability Zones. C'est un service de stockage d'objets hautement scalable, disponible et durable, idéal pour sauvegardes, hosting statique, data lakes, archivage." },
+
+{ id:12, level:1, category:"S3", question:"Quel service AWS fournit du stockage de blocs persistant attachable à des instances EC2 dans la même Availability Zone ?", options:["Amazon S3","Amazon EFS","Amazon EBS","Amazon FSx"], correct:2, explanation:"Amazon EBS (Elastic Block Store) fournit des volumes de stockage en mode bloc persistants à utiliser avec EC2. Un volume EBS se comporte comme un disque dur. Contrainte : un volume EBS ne peut être attaché qu'à une seule instance à la fois et doit être dans la même AZ. Types : gp3 (SSD général), io2 (SSD hautes performances), st1 (HDD throughput)." },
+
+{ id:13, level:2, category:"S3", question:"Quel service AWS fournit un système de fichiers NFS entièrement géré et élastique accessible simultanément par plusieurs instances EC2 dans plusieurs AZs ?", options:["Amazon EBS","Amazon S3","Amazon EFS","Amazon FSx for Windows"], correct:2, explanation:"Amazon EFS (Elastic File System) est un système de fichiers NFS scalable et entièrement géré. Contrairement à EBS (attaché à une seule instance/AZ), EFS peut être monté simultanément par des milliers d'instances EC2 dans plusieurs AZs. Il se redimensionne automatiquement sans provisioning préalable. Disponible uniquement pour Linux." },
+
+{ id:14, level:2, category:"S3", question:"Quelle solution AWS de stockage de fichiers géré est spécifiquement conçue pour les workloads Windows nécessitant un système de fichiers compatible Active Directory ?", options:["Amazon EFS","Amazon FSx for Windows File Server","Amazon S3 avec AWS Storage Gateway","Amazon EBS Multi-Attach"], correct:1, explanation:"Amazon FSx for Windows File Server est un système de fichiers Windows natif entièrement géré construit sur SMB et Windows NTFS. Il s'intègre avec Active Directory. AWS propose également FSx for Lustre (HPC, ML), FSx for NetApp ONTAP, et FSx for OpenZFS." },
+
+{ id:15, level:2, category:"S3", question:"Quelle classe de stockage S3 est la plus économique pour archiver des données rarement consultées avec un temps de récupération pouvant aller jusqu'à 12 heures ?", options:["S3 Standard","S3 Standard-IA","S3 Glacier Flexible Retrieval","S3 Glacier Deep Archive"], correct:3, explanation:"S3 Glacier Deep Archive est la classe de stockage S3 la moins chère, conçue pour l'archivage à long terme de données consultées 1 à 2 fois par an. Le temps de récupération est de 12 heures (Standard) ou 48 heures (Bulk). Idéal pour conformité légale, sauvegardes de données historiques." },
+
+{ id:16, level:2, category:"S3", question:"Quel mécanisme S3 permet de transitionner automatiquement des objets vers des classes de stockage moins coûteuses selon l'ancienneté des données ?", options:["S3 Replication","S3 Versioning","S3 Lifecycle Policies","S3 Intelligent-Tiering"], correct:2, explanation:"Les S3 Lifecycle Policies permettent d'automatiser la transition des objets entre classes de stockage (ex: Standard → Standard-IA après 30 jours → Glacier après 90 jours → Deep Archive après 180 jours) et d'expirer (supprimer) automatiquement les objets anciens. Cela optimise les coûts sans intervention manuelle." },
+
+{ id:17, level:2, category:"S3", question:"Quelle fonctionnalité S3 réplique automatiquement les objets vers un autre bucket dans une autre région AWS ?", options:["S3 Transfer Acceleration","S3 Cross-Region Replication (CRR)","S3 Versioning","S3 Lifecycle"], correct:1, explanation:"S3 Cross-Region Replication (CRR) réplique automatiquement et de façon asynchrone les objets d'un bucket source vers un bucket de destination dans une autre région. Prérequis : le versioning doit être activé sur les deux buckets. Utilisation : conformité, DR, réduction de latence pour utilisateurs proches de la région de destination." },
+
+{ id:18, level:2, category:"S3", question:"Comment S3 peut-il héberger un site web statique directement ?", options:["En utilisant EC2 pour servir les fichiers S3","En activant la fonctionnalité 'Static website hosting' sur le bucket S3","En utilisant CloudFront uniquement","En configurant un ALB devant le bucket S3"], correct:1, explanation:"S3 peut héberger directement des sites web statiques (HTML, CSS, JS, images). Il suffit d'activer 'Static website hosting' dans les propriétés du bucket, définir l'index document (index.html), configurer la politique de bucket pour autoriser l'accès public, et utiliser l'URL de site web S3 fournie. Idéal pour les SPAs, landing pages, documentation." },
+
+// ===== VPC =====
+{ id:19, level:1, category:"VPC", question:"Qu'est-ce qu'un Amazon VPC (Virtual Private Cloud) ?", options:["Un service de réseau privé virtuel (VPN) pour se connecter à AWS","Un réseau virtuel logiquement isolé dédié à votre compte AWS dans lequel vous lancez des ressources","Un service de surveillance du trafic réseau AWS","Un service pour connecter plusieurs régions AWS entre elles"], correct:1, explanation:"Un VPC est votre réseau virtuel privé dans le cloud AWS. Il vous donne un contrôle total sur votre environnement réseau : plages d'adresses IP, subnets, tables de routage, passerelles réseau. Chaque compte AWS a un VPC par défaut dans chaque région." },
+
+{ id:20, level:2, category:"VPC", question:"Quelle est la différence entre un subnet public et un subnet privé dans un VPC AWS ?", options:["Un subnet public utilise IPv6, un subnet privé utilise IPv4","Un subnet public est dans une région différente d'un subnet privé","Un subnet public a une route vers une Internet Gateway, un subnet privé n'en a pas","Un subnet public peut contenir des instances EC2, un subnet privé ne peut pas"], correct:2, explanation:"La différence fondamentale est la table de routage. Un subnet public possède une route vers une Internet Gateway (IGW). Un subnet privé n'a pas de route directe vers l'IGW. Les ressources en subnet privé accèdent à Internet via une NAT Gateway (pour le trafic sortant uniquement)." },
+
+{ id:21, level:2, category:"VPC", question:"Quelle est la différence principale entre un Security Group et une NACL dans AWS ?", options:["Les Security Groups fonctionnent au niveau de la région, les NACL au niveau de la zone","Les Security Groups sont stateful et filtrent au niveau instance, les NACL sont stateless et filtrent au niveau subnet","Les Security Groups permettent uniquement les règles d'autorisation, les NACL uniquement les règles de refus","Les Security Groups s'appliquent aux VPC, les NACL s'appliquent aux sous-réseaux uniquement"], correct:1, explanation:"Security Groups : stateful (réponses automatiquement autorisées), niveau instance/ENI, règles ALLOW uniquement. NACL : stateless (règles IN et OUT séparées), niveau subnet, règles ALLOW et DENY, évaluées dans l'ordre numérique. Les NACL constituent une ligne de défense supplémentaire." },
+
+{ id:22, level:2, category:"VPC", question:"Vous souhaitez autoriser le trafic HTTP (port 80) entrant vers votre instance EC2 depuis Internet. Où configurez-vous cette règle ?", options:["Dans la table de routage du subnet","Dans les règles Inbound du Security Group attaché à l'instance","Dans la configuration de l'Internet Gateway","Dans les paramètres IAM de l'instance"], correct:1, explanation:"Les Security Groups sont des pare-feu virtuels pour les instances EC2. Pour autoriser le trafic HTTP entrant, vous ajoutez une règle Inbound : Type=HTTP, Protocol=TCP, Port=80, Source=0.0.0.0/0. Les SG sont stateful : autoriser le trafic entrant autorise automatiquement la réponse sortante. Par défaut, tout le trafic entrant est refusé." },
+
+{ id:23, level:2, category:"VPC", question:"Quel service AWS permet de connecter deux VPCs pour qu'ils communiquent comme s'ils étaient sur le même réseau, sans passer par Internet ?", options:["AWS Site-to-Site VPN","VPC Peering","AWS Transit Gateway","AWS Direct Connect"], correct:1, explanation:"VPC Peering crée une connexion réseau privée entre deux VPCs, permettant aux ressources de communiquer via des adresses IP privées. Le trafic ne passe jamais par Internet. Important : le peering n'est pas transitif (si A↔B et B↔C, A ne peut pas atteindre C via B sans peering A↔C direct). AWS Transit Gateway résout ce problème pour les architectures multi-VPCs." },
+
+{ id:24, level:3, category:"VPC", question:"Quel service AWS fournit une connexion réseau privée dédiée et à haut débit entre votre datacenter on-premises et AWS, sans passer par Internet ?", options:["AWS Site-to-Site VPN","Amazon CloudFront","AWS Direct Connect","VPC Peering"], correct:2, explanation:"AWS Direct Connect fournit une connexion réseau dédiée de votre infrastructure vers AWS, contournant Internet. Avantages : bande passante consistante, latence réduite, coûts réseau réduits pour les gros volumes de données, connexion privée et sécurisée. Les vitesses vont de 50 Mbps à 100 Gbps. Idéal pour les migrations de données massives et les workloads hybrides sensibles à la latence." },
+
+// ===== Lambda =====
+{ id:25, level:1, category:"Lambda", question:"Quel service AWS permet d'exécuter du code sans gérer de serveurs, en ne payant que pour le temps d'exécution réel ?", options:["Amazon EC2 avec Auto Scaling","AWS Fargate","Amazon ECS","AWS Lambda"], correct:3, explanation:"AWS Lambda est un service de calcul serverless. Vous uploadez votre code et Lambda l'exécute en réponse à des événements (requêtes HTTP via API Gateway, messages SQS/SNS, modifications S3, etc.). Vous ne payez que pour le nombre d'invocations et la durée d'exécution (par milliseconde). Limite : 15 minutes max d'exécution." },
+
+{ id:26, level:2, category:"Lambda", question:"Quelle est la durée d'exécution maximale d'une fonction AWS Lambda ?", options:["5 minutes","15 minutes","30 minutes","1 heure"], correct:1, explanation:"AWS Lambda a une limite de durée d'exécution maximale de 15 minutes (900 secondes) par invocation. Pour des traitements plus longs, il faut utiliser d'autres services comme AWS Batch, Amazon ECS, EC2, ou décomposer le traitement en plusieurs fonctions Lambda enchaînées via Step Functions." },
+
+{ id:27, level:2, category:"Lambda", question:"Comment AWS Lambda se met-il à l'échelle pour gérer une augmentation soudaine du nombre de requêtes ?", options:["Vous devez manuellement augmenter le nombre d'instances Lambda","Lambda met à l'échelle automatiquement en lançant des instances concurrentes selon la demande","Lambda utilise Auto Scaling comme EC2","Lambda limite automatiquement les requêtes supplémentaires"], correct:1, explanation:"AWS Lambda met à l'échelle automatiquement en lançant des instances d'exécution en parallèle (concurrence). Par défaut, Lambda peut gérer jusqu'à 1 000 exécutions simultanées par région (limite modifiable). C'est l'un des grands avantages du serverless : aucun provisioning préalable, mise à l'échelle transparente." },
+
+// ===== RDS =====
+{ id:28, level:1, category:"RDS", question:"Quel service AWS fournit des bases de données relationnelles gérées supportant MySQL, PostgreSQL, Oracle, SQL Server et MariaDB ?", options:["Amazon DynamoDB","Amazon Redshift","Amazon RDS","Amazon ElastiCache"], correct:2, explanation:"Amazon RDS (Relational Database Service) facilite la configuration et la mise à l'échelle de bases de données relationnelles dans le cloud. AWS gère pour vous : provisioning du hardware, sauvegardes automatiques, mises à jour des patches, Multi-AZ pour la haute disponibilité, et Read Replicas pour la scalabilité en lecture." },
+
+{ id:29, level:2, category:"RDS", question:"Quel service de base de données AWS est compatible MySQL et PostgreSQL, offre 5x les performances de MySQL standard et réplique automatiquement sur 6 copies dans 3 AZ ?", options:["Amazon RDS Multi-AZ","Amazon Aurora","Amazon DynamoDB","Amazon Redshift"], correct:1, explanation:"Amazon Aurora est une base de données relationnelle cloud-native entièrement gérée par AWS. Compatible MySQL (5x plus rapide) et PostgreSQL (3x plus rapide). L'architecture Aurora stocke 6 copies des données dans 3 AZs, avec sauvegardes continues vers S3. Propose également Aurora Serverless et Aurora Global Database." },
+
+{ id:30, level:1, category:"RDS", question:"Quel service AWS est une base de données NoSQL serverless à clé-valeur et document, offrant des performances en millisecondes à n'importe quelle échelle ?", options:["Amazon ElastiCache","Amazon RDS Aurora","Amazon DocumentDB","Amazon DynamoDB"], correct:3, explanation:"Amazon DynamoDB est une base de données NoSQL serverless, entièrement gérée, supportant les modèles clé-valeur et document. Performances en millisecondes (ou microseconde avec DAX), scalabilité automatique, haute disponibilité sur plusieurs AZs. Idéale pour : applications mobiles, gaming, IoT, applications temps réel." },
+
+{ id:31, level:2, category:"RDS", question:"Quel service AWS est un entrepôt de données (data warehouse) entièrement géré, optimisé pour les requêtes analytiques sur des pétaoctets de données ?", options:["Amazon RDS","Amazon DynamoDB","Amazon Redshift","Amazon Aurora"], correct:2, explanation:"Amazon Redshift est un service de data warehouse cloud entièrement géré. Il utilise une architecture en colonnes (columnar storage) et des traitements massifs parallèles (MPP) pour analyser rapidement des pétaoctets de données structurées. Idéal pour le Business Intelligence, les rapports analytiques, l'OLAP. S'intègre avec QuickSight, Tableau, Power BI." },
+
+{ id:32, level:2, category:"RDS", question:"Vous avez une application qui nécessite une cache en mémoire pour réduire la charge sur votre base de données RDS. Quel service AWS utiliser ?", options:["Amazon DynamoDB Accelerator (DAX)","Amazon ElastiCache","Amazon Redshift","Amazon Aurora Cache"], correct:1, explanation:"Amazon ElastiCache est un service de cache en mémoire entièrement géré supportant Redis et Memcached. Il réduit la charge sur les bases de données en servant les données fréquemment accédées depuis la mémoire RAM (latence sub-milliseconde). Cas d'usage : cache de session, cache de résultats de requêtes, classements en temps réel, pub/sub messaging." },
+
+// ===== Containers =====
+{ id:33, level:1, category:"Containers", question:"Quel service AWS permet d'orchestrer et d'exécuter des conteneurs Docker sur un cluster entièrement géré par AWS ?", options:["Amazon EKS","Amazon ECR","Amazon ECS","AWS App Runner"], correct:2, explanation:"Amazon ECS (Elastic Container Service) est un service d'orchestration de conteneurs hautement scalable. Il supporte Docker et permet de déployer, gérer et scaler des applications conteneurisées. ECS peut utiliser des instances EC2 (vous gérez l'infrastructure) ou AWS Fargate (serverless, AWS gère l'infrastructure)." },
+
+{ id:34, level:2, category:"Containers", question:"Une entreprise utilise Kubernetes open-source pour orchestrer ses conteneurs et veut migrer vers AWS sans changer son outillage. Quel service utiliser ?", options:["Amazon ECS","Amazon EKS","AWS Fargate","Amazon ECR"], correct:1, explanation:"Amazon EKS (Elastic Kubernetes Service) est un service Kubernetes géré qui facilite l'exécution de Kubernetes sur AWS sans avoir à installer et opérer votre propre plan de contrôle. EKS est certifié Kubernetes conforme, compatible avec les outils et plugins standard Kubernetes." },
+
+{ id:35, level:2, category:"Containers", question:"Où stocker et gérer des images Docker de façon sécurisée dans l'écosystème AWS ?", options:["Amazon S3","AWS CodeArtifact","Amazon ECR","Amazon EFS"], correct:2, explanation:"Amazon ECR (Elastic Container Registry) est un registre Docker entièrement géré. Il facilite le stockage, la gestion, le partage et le déploiement d'images de conteneurs. Il s'intègre nativement avec ECS, EKS et Lambda. ECR supporte les images Docker et OCI, le scan de vulnérabilités, et le chiffrement au repos." },
+
+{ id:36, level:2, category:"Containers", question:"Quel service AWS permet d'exécuter des conteneurs sans gérer l'infrastructure de serveurs sous-jacente (serverless pour conteneurs) ?", options:["Amazon EC2 Container","Amazon EKS Node Groups","AWS Fargate","Amazon ECS Classic"], correct:2, explanation:"AWS Fargate est un moteur de calcul serverless pour conteneurs fonctionnant avec ECS et EKS. Avec Fargate, vous n'avez plus à provisionner, configurer ou gérer des clusters d'instances EC2. AWS gère l'infrastructure. Vous définissez les ressources CPU/mémoire par tâche/pod et payez uniquement pour ce que vous utilisez." },
+
+// ===== CloudFront =====
+{ id:37, level:1, category:"CloudFront", question:"Quel service AWS accélère la distribution de contenu web statique et dynamique à l'échelle mondiale en utilisant des points de présence (PoP) ?", options:["AWS Global Accelerator","Amazon Route 53","Amazon CloudFront","AWS Transfer Family"], correct:2, explanation:"Amazon CloudFront est un réseau de livraison de contenu (CDN) mondial. Il met en cache le contenu dans des Edge Locations à travers le monde pour réduire la latence. CloudFront intègre nativement S3, EC2, ELB et peut protéger contre les attaques DDoS via AWS Shield." },
+
+{ id:38, level:2, category:"CloudFront", question:"Une entreprise doit exécuter des services AWS dans son propre datacenter on-premises pour des raisons de latence ultra-faible. Quelle solution AWS proposer ?", options:["AWS Local Zones","AWS Wavelength","AWS Outposts","AWS Direct Connect"], correct:2, explanation:"AWS Outposts est une famille de solutions qui étendent l'infrastructure AWS vers pratiquement n'importe quel datacenter, espace de co-location ou installation on-premises. AWS livre et installe des racks/serveurs physiques chez vous. Idéal pour : faible latence, résidence des données, traitement local." },
+
+{ id:39, level:2, category:"CloudFront", question:"Quel service AWS place les ressources compute, storage et base de données à proximité immédiate des grandes villes pour réduire la latence pour les utilisateurs finaux ?", options:["AWS Outposts","AWS Wavelength","AWS Local Zones","AWS Edge Locations"], correct:2, explanation:"AWS Local Zones sont des extensions de régions AWS placées dans des zones métropolitaines densément peuplées. Elles permettent aux applications nécessitant une latence en millisecondes à un chiffre (jeux en ligne, streaming média, ML) d'être plus proches des utilisateurs. Contrairement à Outposts (chez vous), Local Zones sont gérées par AWS." },
+
+{ id:40, level:2, category:"CloudFront", question:"Quel service AWS est conçu pour déployer des applications avec une latence ultra-faible pour les appareils mobiles 5G ?", options:["AWS Local Zones","AWS Outposts","AWS Direct Connect","AWS Wavelength"], correct:3, explanation:"AWS Wavelength intègre les services AWS dans les datacenters des opérateurs de télécommunications 5G. Les applications déployées dans les Wavelength Zones peuvent atteindre des latences en millisecondes à un chiffre pour les appareils mobiles. Cas d'usage : jeux mobile, streaming en direct, AR/VR, véhicules connectés." },
+
+// ===== SQS/SNS =====
+{ id:41, level:1, category:"SQS/SNS", question:"Quel service AWS permet de découpler des composants d'une application en utilisant des files d'attente de messages ?", options:["Amazon SNS","Amazon SQS","Amazon Kinesis","AWS Step Functions"], correct:1, explanation:"Amazon SQS (Simple Queue Service) est un service de file d'attente de messages entièrement géré. Il permet de découpler et mettre à l'échelle des microservices, systèmes distribués et applications serverless. SQS supporte deux types de files : Standard (ordre non garanti, au moins une fois) et FIFO (ordre garanti, exactement une fois)." },
+
+{ id:42, level:1, category:"SQS/SNS", question:"Vous devez envoyer une notification à plusieurs systèmes simultanément (email, SMS, Lambda, SQS) depuis une seule publication. Quel service utiliser ?", options:["Amazon SQS","Amazon MQ","Amazon SNS","AWS EventBridge"], correct:2, explanation:"Amazon SNS (Simple Notification Service) est un service de messagerie publish/subscribe (pub/sub). Un éditeur envoie un message à un 'topic' et tous les abonnés reçoivent ce message simultanément. Les abonnés peuvent être : Lambda, SQS, HTTP/HTTPS endpoints, email, SMS, mobile push notifications. C'est le pattern 'fan-out'." },
+
+{ id:43, level:2, category:"SQS/SNS", question:"Quelle est la différence fondamentale entre SQS et SNS dans AWS ?", options:["SQS est pour les messages texte, SNS pour les emails","SQS est une file d'attente (pull), SNS est un système de notification (push/pub-sub)","SQS supporte des messages plus larges que SNS","SQS est serverless, SNS nécessite des serveurs"], correct:1, explanation:"SQS est une file d'attente de messages : les consommateurs viennent 'puller' les messages de la file. Les messages attendent jusqu'à être traités. SNS est un bus de notification pub/sub : les messages sont 'pushés' instantanément vers tous les abonnés. Pattern courant : SNS + SQS = fan-out (un SNS topic distribue vers plusieurs files SQS)." },
+
+// ===== Route53 =====
+{ id:44, level:1, category:"Route53", question:"Quel service AWS fournit un DNS scalable et hautement disponible, ainsi que l'enregistrement de noms de domaine ?", options:["Amazon CloudFront","AWS Global Accelerator","Amazon Route 53","AWS Direct Connect"], correct:2, explanation:"Amazon Route 53 est un service DNS web hautement disponible et scalable. Il traduit les noms de domaine en adresses IP. Il offre : enregistrement de domaines, routage DNS avec plusieurs politiques (simple, pondéré, failover, géolocalisation, latence, multivaleur), health checks, et intégration native avec les services AWS." },
+
+{ id:45, level:2, category:"Route53", question:"Quelle politique de routage Route 53 distribue le trafic entre plusieurs ressources en proportion définie, utile pour les tests A/B ou déploiements progressifs ?", options:["Routage Simple","Routage par Latence","Routage Pondéré (Weighted)","Routage de Géolocalisation"], correct:2, explanation:"Le routage pondéré (Weighted Routing) vous permet de définir des poids relatifs pour chaque ressource (ex: 80% vers version A, 20% vers version B). Idéal pour les tests A/B, les migrations progressives, ou la distribution de charge inégale. Les poids sont des nombres de 0 à 255." },
+
+{ id:46, level:2, category:"Route53", question:"Quelle politique de routage Route 53 redirige automatiquement le trafic vers une ressource de secours si la ressource principale est indisponible ?", options:["Routage Simple","Routage Failover","Routage par Latence","Routage Géoproximité"], correct:1, explanation:"Le routage Failover configure une ressource primaire et une ressource secondaire (de secours). Route 53 surveille la santé de la ressource primaire via des health checks. Si la primaire devient indisponible, Route 53 bascule automatiquement le trafic vers la ressource secondaire. Idéal pour la reprise après sinistre (DR)." },
+
+// ===== IAM =====
+{ id:47, level:1, category:"IAM", question:"Qu'est-ce qu'AWS IAM (Identity and Access Management) ?", options:["Un service antivirus pour les instances EC2","Un service qui gère de façon sécurisée les accès aux services et ressources AWS","Un service de surveillance réseau dans le VPC","Un service de facturation et gestion des coûts AWS"], correct:1, explanation:"AWS IAM est un service web qui permet de contrôler en toute sécurité l'accès aux services et ressources AWS. Avec IAM, vous pouvez créer et gérer des utilisateurs et groupes AWS, et utiliser des autorisations pour leur permettre ou refuser l'accès aux ressources AWS. IAM est global (pas régional) et gratuit." },
+
+{ id:48, level:2, category:"IAM", question:"Quelle entité IAM représente une identité AWS qu'une application, un service AWS, ou un utilisateur peut assumer pour obtenir des permissions temporaires ?", options:["Utilisateur IAM","Groupe IAM","Politique IAM","Rôle IAM"], correct:3, explanation:"Un rôle IAM est une identité AWS avec des politiques de permissions qui peuvent être assumées par des entités de confiance (utilisateurs IAM, services AWS comme EC2 ou Lambda, utilisateurs fédérés, comptes AWS tiers). Contrairement aux utilisateurs, les rôles n'ont pas de credentials permanents (mot de passe/clés) — ils émettent des credentials temporaires via STS." },
+
+{ id:49, level:2, category:"IAM", question:"Quel principe de sécurité IAM consiste à n'accorder aux utilisateurs et services que les permissions minimales nécessaires pour effectuer leurs tâches ?", options:["Séparation des responsabilités","Défense en profondeur","Moindre privilège (Least Privilege)","Zero Trust"], correct:2, explanation:"Le principe du moindre privilège est un pilier fondamental de la sécurité AWS. Il consiste à accorder uniquement les permissions nécessaires et rien de plus. Par exemple, si une Lambda doit lire des objets S3, accordez-lui uniquement s3:GetObject sur le bucket spécifique, pas s3:* sur tous les buckets. Cela limite l'impact en cas de compromission." },
+
+{ id:50, level:2, category:"IAM", question:"Qu'est-ce qu'une politique IAM (IAM Policy) ?", options:["Un fichier de configuration réseau pour les VPCs","Un document JSON qui définit les permissions accordées ou refusées à une identité IAM","Un contrat de niveau de service (SLA) entre AWS et le client","Un journal d'audit des actions effectuées sur un compte AWS"], correct:1, explanation:"Une politique IAM est un document JSON qui définit des permissions. Elle spécifie les actions autorisées ou refusées (Effect: Allow/Deny), les ressources concernées (Resource), et les conditions optionnelles. Les politiques peuvent être attachées à des utilisateurs, groupes ou rôles. Il existe des politiques gérées par AWS (AWS Managed Policies) et des politiques personnalisées (Customer Managed Policies)." },
+
+{ id:51, level:2, category:"IAM", question:"Quelle fonctionnalité de sécurité IAM ajoute une couche de protection supplémentaire au-delà du mot de passe en exigeant un code temporaire lors de la connexion ?", options:["IAM Access Analyzer","AWS CloudTrail","Multi-Factor Authentication (MFA)","AWS Config"], correct:2, explanation:"La MFA (Multi-Factor Authentication) ajoute une couche de sécurité supplémentaire. En plus du mot de passe, l'utilisateur doit fournir un code unique généré par un dispositif MFA (app comme Google Authenticator, clé hardware U2F, SMS). AWS recommande fortement d'activer la MFA sur le compte root et sur tous les utilisateurs IAM avec des privilèges élevés." },
+
+{ id:52, level:3, category:"IAM", question:"Quel service AWS permet de gérer l'accès centralisé à plusieurs comptes AWS depuis un portail unique, en utilisant les identités de votre annuaire d'entreprise ?", options:["AWS IAM","Amazon Cognito","AWS IAM Identity Center (SSO)","AWS Directory Service"], correct:2, explanation:"AWS IAM Identity Center (anciennement AWS Single Sign-On) est un service qui permet de gérer l'accès à plusieurs comptes AWS et applications cloud via un portail unique. Il s'intègre avec Active Directory, Okta, Azure AD et autres fournisseurs SAML 2.0. Les utilisateurs se connectent une seule fois (SSO) et accèdent à toutes leurs ressources AWS autorisées." },
+
+{ id:53, level:3, category:"IAM", question:"Quel service AWS fournit des identités aux utilisateurs d'applications web et mobiles (inscription, connexion, gestion de tokens) ?", options:["AWS IAM","AWS IAM Identity Center","Amazon Cognito","AWS Directory Service"], correct:2, explanation:"Amazon Cognito fournit l'authentification, l'autorisation et la gestion des utilisateurs pour les applications web et mobiles. Il supporte la connexion via réseaux sociaux (Facebook, Google, Amazon), via SAML 2.0 / OIDC, et avec des comptes locaux. Cognito User Pools gère l'annuaire d'utilisateurs, Cognito Identity Pools fournit des credentials AWS temporaires." },
+
+// ===== Security =====
+{ id:54, level:1, category:"Security", question:"Quel service AWS chiffre et gère les clés cryptographiques utilisées pour protéger vos données ?", options:["AWS Secrets Manager","AWS Certificate Manager","AWS KMS (Key Management Service)","AWS CloudHSM"], correct:2, explanation:"AWS KMS (Key Management Service) est un service géré qui facilite la création et le contrôle des clés de chiffrement. KMS est intégré avec la plupart des services AWS (S3, EBS, RDS, Lambda, etc.) pour chiffrer les données. Il supporte les clés gérées par AWS, les clés gérées par le client, et les clés importées par le client. Utilise des modules HSM validés FIPS 140-2." },
+
+{ id:55, level:2, category:"Security", question:"Quel service AWS protège automatiquement vos applications contre les attaques DDoS (Distributed Denial of Service) ?", options:["Amazon GuardDuty","Amazon Inspector","AWS Shield","AWS WAF"], correct:2, explanation:"AWS Shield est un service de protection DDoS géré. Shield Standard est inclus gratuitement pour tous les clients AWS et protège contre les attaques DDoS réseau et transport les plus courantes. Shield Advanced (payant) offre une protection supplémentaire contre les attaques plus sophistiquées, avec accès à l'équipe AWS DRT (DDoS Response Team) et remboursement des coûts liés aux attaques." },
+
+{ id:56, level:2, category:"Security", question:"Quel service AWS filtre le trafic HTTP/HTTPS malveillant vers vos applications web, protégeant contre les injections SQL et les cross-site scripting (XSS) ?", options:["AWS Shield","Amazon GuardDuty","AWS WAF (Web Application Firewall)","Amazon Inspector"], correct:2, explanation:"AWS WAF est un pare-feu applicatif web qui protège vos applications web contre les exploits web courants. WAF permet de créer des règles qui bloquent les patterns d'attaques courants (SQLi, XSS, CSRF), filtrer par IP, pays, headers HTTP ou corps de la requête. Il s'intègre avec CloudFront, ALB, API Gateway et AWS AppSync." },
+
+{ id:57, level:2, category:"Security", question:"Quel service AWS analyse en permanence les journaux CloudTrail, VPC Flow Logs et DNS pour détecter les menaces et comportements malveillants dans votre compte AWS ?", options:["AWS Config","AWS CloudTrail","Amazon Inspector","Amazon GuardDuty"], correct:3, explanation:"Amazon GuardDuty est un service de détection des menaces géré qui surveille en permanence pour détecter des activités malveillantes et comportements non autorisés. Il analyse automatiquement CloudTrail Events, VPC Flow Logs et DNS Logs. Il utilise le ML et les threat intelligence feeds pour identifier les menaces comme : instances compromises, credentials volés, activités depuis des IPs malveillantes." },
+
+{ id:58, level:2, category:"Security", question:"Quel service AWS évalue automatiquement les instances EC2 et les applications pour détecter les vulnérabilités de sécurité et écarts par rapport aux bonnes pratiques ?", options:["Amazon GuardDuty","Amazon Macie","Amazon Inspector","AWS Config"], correct:2, explanation:"Amazon Inspector est un service d'évaluation de sécurité automatisé qui teste l'accessibilité réseau de vos instances EC2 et la sécurité des applications. Il identifie les vulnérabilités et les écarts avec les bonnes pratiques de sécurité AWS. Inspector scanne les CVE (Common Vulnerabilities and Exposures), les configurations réseau non sécurisées, et les runtime behaviors anormaux." },
+
+{ id:59, level:2, category:"Security", question:"Quel service AWS utilise le machine learning pour découvrir, classifier et protéger automatiquement les données sensibles (PII, données financières) dans Amazon S3 ?", options:["Amazon GuardDuty","Amazon Inspector","Amazon Macie","AWS Shield"], correct:2, explanation:"Amazon Macie est un service de sécurité des données qui utilise le ML pour découvrir automatiquement, classifier et protéger les données sensibles dans AWS (particulièrement S3). Il identifie les informations personnellement identifiables (PII), données financières, et credentials. Macie génère des findings détaillés sur les risques de sécurité et de conformité des données." },
+
+{ id:60, level:2, category:"Security", question:"Quel service AWS permet de stocker, de faire pivoter et de récupérer de façon sécurisée des secrets comme les mots de passe de bases de données et les clés API ?", options:["AWS KMS","AWS Parameter Store","AWS Secrets Manager","AWS Certificate Manager"], correct:2, explanation:"AWS Secrets Manager protège les secrets nécessaires pour accéder aux applications, services et ressources IT. Il permet de faire pivoter (changer) automatiquement et de façon sécurisée les secrets (mots de passe DB, clés API) selon un planning défini. Il s'intègre nativement avec RDS, Redshift, DocumentDB. Les applications accèdent aux secrets via des appels API, éliminant le besoin de les coder en dur." },
+
+{ id:61, level:3, category:"Security", question:"Quel service AWS fournit une vue centralisée de toutes les alertes et résultats de sécurité provenant de plusieurs services AWS (GuardDuty, Inspector, Macie) ?", options:["AWS CloudTrail","Amazon CloudWatch","AWS Security Hub","AWS Config"], correct:2, explanation:"AWS Security Hub agrège, organise et priorise les résultats de sécurité provenant de plusieurs services AWS (GuardDuty, Inspector, Macie, IAM Access Analyzer, Systems Manager) et solutions partenaires. Il effectue des vérifications de sécurité continues par rapport aux standards (CIS AWS Foundations, PCI DSS, AWS Foundational Security Best Practices) et donne une vue du niveau de sécurité global." },
+
+{ id:62, level:3, category:"Security", question:"Dans le modèle de responsabilité partagée AWS, qui est responsable de la sécurité du 'cloud' (infrastructure physique, réseau, hyperviseur) ?", options:["Le client AWS","AWS (Amazon)","Les deux partagent une responsabilité égale","Un auditeur tiers certifié"], correct:1, explanation:"AWS est responsable de la sécurité 'DU cloud' : infrastructure physique (datacenters, matériel, réseau), hyperviseur, services fondamentaux. Le client est responsable de la sécurité 'DANS le cloud' : données, applications, OS invité, configuration réseau (Security Groups, NACLs), gestion des identités (IAM), chiffrement côté client. Cette division varie selon le service (EC2 vs RDS vs Lambda)." },
+
+// ===== Monitoring =====
+{ id:63, level:1, category:"Monitoring", question:"Quel service AWS collecte et suit les métriques, collecte et surveille les fichiers journaux, et déclenche des alarmes en réponse à des changements dans l'environnement AWS ?", options:["AWS CloudTrail","Amazon CloudWatch","AWS Config","AWS X-Ray"], correct:1, explanation:"Amazon CloudWatch est le service de monitoring et d'observabilité d'AWS. Il collecte des métriques (CPU, mémoire, requêtes réseau), des logs (via CloudWatch Logs), et peut déclencher des alarmes (ex: si CPU > 80% pendant 5 min → notification SNS ou action Auto Scaling). CloudWatch Dashboards permet de visualiser les métriques en temps réel." },
+
+{ id:64, level:1, category:"Monitoring", question:"Quel service AWS enregistre les appels d'API effectués sur votre compte AWS, fournissant un journal d'audit complet pour la gouvernance, la conformité et la sécurité ?", options:["Amazon CloudWatch","AWS X-Ray","AWS CloudTrail","Amazon EventBridge"], correct:2, explanation:"AWS CloudTrail enregistre les appels d'API AWS effectués par votre compte (via Console, SDK, CLI, services AWS). Il fournit l'historique des actions : qui a fait quoi, quand, depuis quelle IP. Indispensable pour : audit de sécurité, conformité réglementaire, dépannage opérationnel, détection d'activités non autorisées. CloudTrail est activé par défaut sur les 90 derniers jours d'événements." },
+
+{ id:65, level:2, category:"Monitoring", question:"Quel service AWS évalue en permanence la conformité de la configuration de vos ressources AWS par rapport aux règles et politiques définies ?", options:["AWS CloudTrail","AWS Trusted Advisor","AWS Config","Amazon Inspector"], correct:2, explanation:"AWS Config est un service qui permet d'évaluer, d'auditer et d'évaluer les configurations de vos ressources AWS. Il surveille et enregistre continuellement les configurations des ressources et vous permet d'automatiser l'évaluation des configurations enregistrées par rapport aux configurations souhaitées. Idéal pour : conformité, changement tracking, dépannage opérationnel." },
+
+{ id:66, level:2, category:"Monitoring", question:"Quel service AWS trace les requêtes à travers une application distribuée (microservices) pour identifier les goulots d'étranglement et analyser les performances ?", options:["Amazon CloudWatch","AWS CloudTrail","AWS X-Ray","AWS Config"], correct:2, explanation:"AWS X-Ray est un service d'analyse et de débogage pour les applications en production distribuées (microservices). Il trace les requêtes de bout en bout, visualise la carte des services, identifie les erreurs et les goulots d'étranglement. X-Ray fournit une vue end-to-end des requêtes passant à travers vos composants (Lambda, EC2, ECS, API Gateway, DynamoDB, etc.)." },
+
+{ id:67, level:2, category:"Monitoring", question:"Quel service AWS inspecte automatiquement votre compte AWS et fournit des recommandations pour optimiser les coûts, améliorer les performances, la sécurité et la fiabilité ?", options:["AWS Config","AWS Well-Architected Tool","AWS Trusted Advisor","Amazon CloudWatch"], correct:2, explanation:"AWS Trusted Advisor agit comme votre conseiller cloud personnel AWS. Il scanne votre infrastructure et donne des recommandations dans 5 catégories : Optimisation des coûts, Performance, Sécurité, Tolérance aux pannes, et Limites de service. Le nombre de vérifications disponibles dépend du plan de support (Basic/Developer : 7 vérifications, Business/Enterprise : toutes les vérifications)." },
+
+// ===== Billing =====
+{ id:68, level:1, category:"Billing", question:"Quel outil AWS permet de visualiser, analyser et prévoir vos dépenses AWS avec des graphiques détaillés et des rapports de coûts ?", options:["AWS Budgets","AWS Pricing Calculator","AWS Cost Explorer","AWS Trusted Advisor"], correct:2, explanation:"AWS Cost Explorer est une interface qui vous permet de visualiser et analyser vos coûts et usages AWS. Vous pouvez explorer vos coûts historiques (jusqu'à 12 mois), prévoir les dépenses futures (jusqu'à 12 mois), et filtrer par service, compte, région, tag, type d'usage. Cost Explorer inclut également des recommandations d'optimisation des coûts (ex: achat de Savings Plans ou Reserved Instances)." },
+
+{ id:69, level:2, category:"Billing", question:"Quel service AWS vous permet de définir des alertes de coût et d'usage pour être notifié quand vos dépenses dépassent un seuil défini ?", options:["AWS Cost Explorer","Amazon CloudWatch Alarms","AWS Budgets","AWS Trusted Advisor"], correct:2, explanation:"AWS Budgets vous permet de définir des budgets personnalisés qui envoient des alertes quand vos coûts ou usages dépassent (ou risquent de dépasser) votre montant budgété. Vous pouvez créer des budgets pour les coûts totaux, les services spécifiques, les types d'instances, les Savings Plans, ou les Reserved Instances. Les alertes sont envoyées par email ou via SNS." },
+
+{ id:70, level:2, category:"Billing", question:"Quel service AWS permet d'estimer le coût mensuel de votre architecture AWS avant de la déployer ?", options:["AWS Cost Explorer","AWS Budgets","AWS Pricing Calculator","AWS Total Cost of Ownership Calculator"], correct:2, explanation:"AWS Pricing Calculator (anciennement Simple Monthly Calculator) permet d'estimer le coût mensuel d'une architecture AWS avant de la déployer. Vous configurez les services que vous prévoyez d'utiliser (EC2, RDS, S3, etc.) avec vos paramètres spécifiques et le calculateur génère une estimation détaillée. Utile pour : planification de budget, comparaisons d'architectures, justification business." },
+
+{ id:71, level:2, category:"Billing", question:"Quel service AWS permet de gérer plusieurs comptes AWS sous une organisation centralisée avec facturation consolidée ?", options:["AWS IAM","AWS Control Tower","AWS Organizations","AWS Service Catalog"], correct:2, explanation:"AWS Organizations permet de gérer plusieurs comptes AWS regroupés en unités organisationnelles (OU). Avantages : facturation consolidée (une seule facture, possibilité de partager les remises RI/Savings Plans), Service Control Policies (SCP) pour restreindre les permissions au niveau du compte, gestion centralisée des logs et sécurité. AWS recommande une stratégie multi-comptes pour isoler les workloads." },
+
+{ id:72, level:2, category:"Billing", question:"Quel plan de support AWS donne accès 24/7 à un Technical Account Manager (TAM) dédié et à une assistance aux opérations de production ?", options:["Basic Support","Developer Support","Business Support","Enterprise Support"], correct:3, explanation:"AWS Enterprise Support est le plan premium qui inclut : Technical Account Manager (TAM) dédié, accès 24/7 aux ingénieurs Cloud Support, temps de réponse < 15 minutes pour les cas critiques (système de production en panne), AWS Concierge Service (expert en facturation/compte), revues Well-Architected, formation et workshops. Il existe aussi Enterprise On-Ramp, un niveau intermédiaire entre Business et Enterprise." },
+
+{ id:73, level:3, category:"Billing", question:"Quelle fonctionnalité d'AWS Organizations permet de limiter les services et actions AWS disponibles dans les comptes membres d'une organisation ?", options:["IAM Policies","Resource-Based Policies","Service Control Policies (SCP)","Permission Boundaries"], correct:2, explanation:"Les Service Control Policies (SCP) sont des politiques d'organisation qui contrôlent les permissions maximales disponibles pour les comptes membres. Elles ne donnent pas de permissions, elles en enlèvent. Par exemple, vous pouvez empêcher tous les comptes membres de désactiver CloudTrail, ou restreindre les régions utilisables. Les SCPs s'appliquent à toutes les identités IAM (root inclus) du compte membre." },
+
+{ id:74, level:1, category:"Billing", question:"Qu'est-ce que le niveau gratuit AWS (AWS Free Tier) ?", options:["Un plan de support gratuit pour tous les clients","Une offre permettant d'utiliser certains services AWS gratuitement dans des limites définies, pendant les 12 premiers mois ou toujours","Une remise automatique de 20% sur tous les services AWS","Un crédit AWS de 300$ offert lors de l'inscription"], correct:1, explanation:"AWS Free Tier offre une utilisation gratuite de plus de 100 services AWS. Il comprend 3 types d'offres : (1) Toujours gratuit (Always Free) — ex: Lambda 1M requêtes/mois, DynamoDB 25 Go ; (2) 12 mois gratuits après inscription — ex: EC2 t2.micro 750h/mois, S3 5 Go, RDS 750h/mois ; (3) Essais (Trials) — accès temporaire à certains services." },
+
+// ===== Well-Architected =====
+{ id:75, level:1, category:"Well-Architected", question:"Combien de piliers composent le AWS Well-Architected Framework ?", options:["4 piliers","5 piliers","6 piliers","7 piliers"], correct:2, explanation:"Le AWS Well-Architected Framework est composé de 6 piliers : (1) Excellence Opérationnelle — automatisation, amélioration continue ; (2) Sécurité — protection des données et systèmes ; (3) Fiabilité — récupération des pannes, scaling ; (4) Efficacité des Performances — utilisation efficace des ressources ; (5) Optimisation des Coûts — éviter les dépenses inutiles ; (6) Durabilité — minimiser l'impact environnemental." },
+
+{ id:76, level:2, category:"Well-Architected", question:"Quel pilier du Well-Architected Framework couvre la capacité d'un système à récupérer des pannes et à acquérir dynamiquement les ressources informatiques pour répondre à la demande ?", options:["Excellence Opérationnelle","Sécurité","Fiabilité","Efficacité des Performances"], correct:2, explanation:"Le pilier Fiabilité (Reliability) comprend : la récupération automatique des pannes, le test des procédures de récupération, la mise à l'échelle horizontale pour augmenter la disponibilité, l'arrêt de la supposition de la capacité, et la gestion du changement automatisée. Architectures clés : Multi-AZ, Multi-Region, Auto Scaling, backups automatisés." },
+
+{ id:77, level:2, category:"Well-Architected", question:"Quel pilier du Well-Architected Framework recommande d'utiliser des systèmes pour éviter, détecter et corriger les coûts non prévus dans le cloud ?", options:["Excellence Opérationnelle","Fiabilité","Efficacité des Performances","Optimisation des Coûts"], correct:3, explanation:"Le pilier Optimisation des Coûts inclut : adopter un modèle de consommation (payer uniquement ce qu'on utilise), mesurer l'efficacité globale, arrêter de dépenser de l'argent pour le travail indifférencié (infrastructure), analyser et attribuer les dépenses, utiliser des services gérés pour réduire le coût de possession. Outils : Cost Explorer, Budgets, Savings Plans." },
+
+{ id:78, level:3, category:"Well-Architected", question:"Quel service AWS évalue votre architecture par rapport aux bonnes pratiques du AWS Well-Architected Framework et identifie les risques ?", options:["AWS Trusted Advisor","AWS Config","AWS Well-Architected Tool","AWS CloudFormation Guard"], correct:2, explanation:"L'AWS Well-Architected Tool est un service gratuit qui aide à évaluer les architectures par rapport aux bonnes pratiques des 6 piliers. Il pose des questions sur votre workload, identifie les risques élevés et moyens, et fournit des recommandations d'amélioration. Les AWS Well-Architected Reviews peuvent être effectuées avec un partenaire AWS certifié ou directement dans la console." },
+
+// ===== Global Infrastructure =====
+{ id:79, level:1, category:"Global Infrastructure", question:"Comment appelle-t-on les emplacements géographiques séparés où AWS opère des datacenters ? Ces emplacements ont chacun plusieurs zones de disponibilité.", options:["Availability Zones","Edge Locations","AWS Regions","AWS Points of Presence"], correct:2, explanation:"Les Régions AWS sont des emplacements géographiques distincts dans le monde (ex: us-east-1 en Virginie du Nord, eu-west-3 à Paris, ap-southeast-1 à Singapour). Chaque région est indépendante et contient au minimum 3 Availability Zones (AZ). Lors du choix d'une région, considérer : conformité légale, proximité des clients, disponibilité des services, et prix." },
+
+{ id:80, level:1, category:"Global Infrastructure", question:"Combien d'Availability Zones minimum possède chaque région AWS ?", options:["1 AZ","2 AZ","3 AZ","5 AZ"], correct:2, explanation:"Chaque région AWS possède au minimum 3 Availability Zones (généralement 3 à 6). Chaque AZ est un ou plusieurs datacenters distincts avec alimentation, réseau et connectivité redondants. Les AZs d'une région sont interconnectées par un réseau haute débit à faible latence. Déployer sur plusieurs AZs garantit la haute disponibilité et la tolérance aux pannes." },
+
+{ id:81, level:1, category:"Global Infrastructure", question:"Qu'est-ce qu'une Availability Zone (AZ) dans AWS ?", options:["Un datacenter unique dans une ville","Un ou plusieurs datacenters distincts avec alimentation, réseau et connectivité redondants, dans une région","Une région géographique dédiée aux entreprises enterprise","Un Point of Presence (PoP) pour CloudFront"], correct:1, explanation:"Une Availability Zone (AZ) est un ou plusieurs datacenters discrets avec infrastructure redondante (alimentation, refroidissement, réseau physique). Les AZs d'une même région sont séparées physiquement (distance significative) pour résister aux catastrophes naturelles, mais connectées par fibres à faible latence. Déployer sur plusieurs AZs = haute disponibilité car une panne d'AZ n'affecte pas les autres." },
+
+{ id:82, level:1, category:"Global Infrastructure", question:"Quel service AWS est considéré comme 'global' (non limité à une région spécifique) parmi les suivants ?", options:["Amazon EC2","Amazon RDS","AWS IAM","Amazon S3"], correct:2, explanation:"AWS IAM est un service global : les utilisateurs, groupes, rôles et politiques IAM sont créés au niveau global (pas dans une région spécifique). Autres services globaux : Route 53, CloudFront, WAF, Shield, Organizations. La plupart des services AWS sont régionaux (EC2, RDS, S3, Lambda, etc.) — vous choisissez la région lors de leur création. S3 est régional mais les noms de buckets sont globaux." },
+
+// ===== Migration =====
+{ id:83, level:2, category:"Migration", question:"Quel service AWS permet de migrer des bases de données vers AWS avec une interruption minimale, supportant les migrations homogènes et hétérogènes ?", options:["AWS Migration Hub","AWS Application Migration Service","AWS Database Migration Service (DMS)","AWS DataSync"], correct:2, explanation:"AWS Database Migration Service (DMS) aide à migrer des bases de données vers AWS facilement et de façon sécurisée. La base source reste opérationnelle pendant la migration, minimisant les temps d'arrêt. DMS supporte les migrations homogènes (Oracle → Oracle) et hétérogènes (Oracle → Aurora). L'AWS Schema Conversion Tool (SCT) aide à convertir le schéma source vers le format cible." },
+
+{ id:84, level:2, category:"Migration", question:"Quel dispositif physique AWS permet de transférer des pétaoctets de données vers AWS quand la bande passante Internet est insuffisante ou trop coûteuse ?", options:["AWS Direct Connect","AWS DataSync","AWS Snowball Edge","AWS Transfer Family"], correct:2, explanation:"AWS Snow Family est une collection de dispositifs physiques pour migrer des données vers/depuis AWS hors-ligne. Snowball Edge : 80 To de capacité, pour migrations de données et calcul edge. Snowcone : 14 To, compact. Snowmobile : camion de 100 Po pour migrations ultra-massives. Cas d'usage : centres de données avec faible connectivité, migrations de datacenter entier, environnements déconnectés." },
+
+{ id:85, level:2, category:"Migration", question:"Quel service AWS facilite et accélère le déplacement d'applications vers AWS en suivant l'avancement de la migration depuis un tableau de bord centralisé ?", options:["AWS Application Discovery Service","AWS Migration Hub","AWS Server Migration Service","AWS DataSync"], correct:1, explanation:"AWS Migration Hub est le tableau de bord central pour planifier et suivre les migrations d'applications vers AWS. Il consolide l'état des migrations de plusieurs outils AWS et partenaires en une seule vue. Il s'intègre avec Application Migration Service (MGN), Database Migration Service (DMS), et des outils partenaires pour une visibilité complète du processus de migration." },
+
+// ===== Other Services =====
+{ id:86, level:2, category:"Autres Services", question:"Quel service AWS permet de déployer des applications web sans gérer l'infrastructure sous-jacente, en uploadant simplement le code (Java, Python, Node.js, PHP...) ?", options:["AWS Lambda","Amazon ECS","AWS Elastic Beanstalk","AWS App Runner"], correct:2, explanation:"AWS Elastic Beanstalk est le service PaaS (Platform as a Service) d'AWS. Vous uploadez votre code et Elastic Beanstalk gère automatiquement le déploiement : provisioning des instances EC2, Load Balancer, Auto Scaling, monitoring. C'est la façon la plus rapide de déployer une application sur AWS. Vous gardez le contrôle total sur les ressources sous-jacentes. Gratuit (vous payez les ressources utilisées)." },
+
+{ id:87, level:2, category:"Autres Services", question:"Quel service AWS permet de modéliser et provisionner des ressources AWS (infrastructure as code) via des templates JSON ou YAML ?", options:["AWS Elastic Beanstalk","AWS CodeDeploy","AWS CloudFormation","AWS OpsWorks"], correct:2, explanation:"AWS CloudFormation permet de décrire et provisionner toute l'infrastructure AWS via des templates (JSON ou YAML). C'est l'Infrastructure as Code (IaC) natif AWS. Avantages : versioning de l'infrastructure, reproductibilité, automatisation, gestion en tant que 'stacks'. Vous décrivez ce que vous voulez (déclaratif) et CloudFormation s'occupe de créer, modifier et supprimer les ressources dans le bon ordre." },
+
+{ id:88, level:2, category:"Autres Services", question:"Quel service AWS est une plateforme de machine learning gérée permettant aux développeurs et data scientists de construire, entraîner et déployer des modèles ML rapidement ?", options:["Amazon Rekognition","Amazon Comprehend","AWS DeepLearning AMI","Amazon SageMaker"], correct:3, explanation:"Amazon SageMaker est une plateforme ML entièrement gérée qui couvre tout le cycle de vie du ML : préparation des données, construction du modèle, entraînement, tuning des hyperparamètres, déploiement et monitoring. Il supprime la complexité de chaque étape du ML sans nécessiter de gérer l'infrastructure. SageMaker Studio est son IDE intégré pour les data scientists." },
+
+{ id:89, level:2, category:"Autres Services", question:"Quel service AWS permet d'analyser des données directement dans Amazon S3 avec des requêtes SQL standard, sans charger les données dans une base de données ?", options:["Amazon Redshift","Amazon RDS","Amazon Athena","AWS Glue"], correct:2, explanation:"Amazon Athena est un service de requêtes interactif qui facilite l'analyse de données dans Amazon S3 avec SQL standard (Presto). Athena est serverless : pas d'infrastructure à gérer, vous payez uniquement pour les requêtes exécutées (par To de données scannées). Idéal pour : analyse ad-hoc de logs, rapports occasionnels sur un data lake, exploration de données." },
+
+{ id:90, level:2, category:"Autres Services", question:"Quel service AWS est un service ETL (Extract, Transform, Load) serverless qui facilite la préparation et le chargement de données pour l'analyse ?", options:["Amazon EMR","Amazon Kinesis","AWS Glue","AWS Data Pipeline"], correct:2, explanation:"AWS Glue est un service ETL (Extract, Transform, Load) serverless entièrement géré. Il découvre automatiquement les données (Glue Crawler), catalogise les métadonnées (Glue Data Catalog), et exécute les jobs ETL (Python/Scala via Apache Spark). Idéal pour préparer des données pour l'analyse dans Athena, Redshift, ou S3. Fonctionne avec la plupart des sources de données AWS." },
+
+{ id:91, level:2, category:"Autres Services", question:"Quel service AWS permet de créer des applications de bureau virtuelles dans le cloud accessibles depuis n'importe quel appareil ?", options:["Amazon AppStream 2.0","Amazon WorkSpaces","AWS End User Computing","Amazon Connect"], correct:1, explanation:"Amazon WorkSpaces est un service de bureau virtuel (VDI) géré dans le cloud. Il fournit des bureaux Windows ou Linux sécurisés et gérés, accessibles depuis n'importe quel appareil (PC, Mac, iPad, tablette Android, Chromebook). Avantages par rapport aux VDI traditionnels : pas d'infrastructure à gérer, paiement à l'utilisation, mise à l'échelle simple. Idéal pour le travail à distance et le BYOD." },
+
+{ id:92, level:2, category:"Autres Services", question:"Quel service AWS est un service de streaming d'applications permettant aux utilisateurs d'utiliser des applications sans les installer localement ?", options:["Amazon WorkSpaces","Amazon AppStream 2.0","AWS Lightsail","Amazon WorkDocs"], correct:1, explanation:"Amazon AppStream 2.0 est un service de streaming d'applications entièrement géré. Vos applications bureau sont hébergées et exécutées sur AWS, et streamées vers les navigateurs des utilisateurs finaux. Contrairement à WorkSpaces (bureau complet), AppStream 2.0 livre des applications spécifiques. Idéal pour les applications CAD/CAM, logiciels de simulation, applications métier sans client léger." },
+
+{ id:93, level:1, category:"Autres Services", question:"Quel est le service AWS permettant de déployer facilement une infrastructure simple (VM, BDD, DNS) pour des applications web moins complexes, avec une interface simplifiée et un prix prévisible ?", options:["AWS Elastic Beanstalk","Amazon EC2","Amazon Lightsail","AWS App Runner"], correct:2, explanation:"Amazon Lightsail est la solution la plus simple pour démarrer sur AWS. Il propose des instances virtuelles, du stockage, des bases de données, et des réseaux à un prix mensuel fixe et prévisible. Idéal pour : sites web simples, blogs (WordPress), petits business, développeurs qui débutent sur AWS. Contrairement à EC2, Lightsail cache la complexité AWS derrière une interface simple." },
+
+{ id:94, level:2, category:"Autres Services", question:"Quel service AWS permet de traiter des flux de données en temps réel (streaming) à grande échelle ?", options:["Amazon SQS","Amazon SNS","Amazon Kinesis Data Streams","AWS Batch"], correct:2, explanation:"Amazon Kinesis est une plateforme pour le streaming de données sur AWS. Kinesis Data Streams : capturer, traiter et stocker des flux de données en temps réel (logs, événements IoT, clickstreams). Kinesis Data Firehose : charger des flux de données dans S3, Redshift, OpenSearch. Kinesis Data Analytics : analyser les données en streaming avec SQL ou Apache Flink." },
+
+{ id:95, level:2, category:"Autres Services", question:"Quel service AWS fournit une infrastructure d'intégration d'applications permettant de connecter différents services via des APIs, du messaging et des workflows événementiels ?", options:["AWS CloudFormation","Amazon API Gateway","Amazon EventBridge","AWS Step Functions"], correct:3, explanation:"AWS Step Functions est un service d'orchestration serverless permettant de créer des workflows visuels (state machines) pour coordonner des composants distribués. Il orchestre des appels à Lambda, ECS, SageMaker, DynamoDB, etc. avec gestion des erreurs, retries et conditions. EventBridge est un bus d'événements serverless pour connecter des applications via des événements." },
+
+{ id:96, level:2, category:"Autres Services", question:"Quel service AWS permet de créer, publier, maintenir, surveiller et sécuriser des APIs REST, HTTP et WebSocket à n'importe quelle échelle ?", options:["AWS AppSync","Amazon CloudFront","Amazon API Gateway","AWS App Mesh"], correct:2, explanation:"Amazon API Gateway est un service entièrement géré qui facilite la création, publication, maintenance, surveillance et sécurisation des APIs. Il gère les tâches liées à l'acceptation et au traitement de milliers de requêtes simultanées : gestion du trafic, autorisation/authentification (IAM, Cognito, Lambda Authorizers), throttling, monitoring, versioning. S'intègre nativement avec Lambda pour créer des APIs serverless." },
+
+// ===== More Security/Compliance =====
+{ id:97, level:3, category:"Security", question:"Quel service AWS fournit un module de sécurité matérielle (HSM) dédié dans le cloud pour gérer vos propres clés cryptographiques ?", options:["AWS KMS","AWS Secrets Manager","AWS CloudHSM","Amazon Macie"], correct:2, explanation:"AWS CloudHSM fournit des modules de sécurité matérielle (HSM) dédiés dans le cloud AWS. Contrairement à KMS (multi-tenant), CloudHSM est un HSM physique dédié exclusivement à votre usage. Vous contrôlez entièrement les clés (AWS n'a pas accès). Nécessaire pour les exigences de conformité strictes (FIPS 140-2 Level 3) comme PCI DSS, HIPAA. Plus cher et complexe que KMS." },
+
+{ id:98, level:3, category:"Security", question:"Quel service AWS vous aide à évaluer la conformité de vos ressources AWS par rapport à des frameworks réglementaires (PCI DSS, HIPAA, ISO 27001) ?", options:["AWS Audit Manager","AWS Config","AWS CloudTrail","Amazon Inspector"], correct:0, explanation:"AWS Audit Manager aide à auditer continuellement votre utilisation AWS pour simplifier la gestion des risques et la conformité réglementaire. Il automatise la collecte des preuves d'audit, mappe les frameworks réglementaires (PCI DSS, HIPAA, GDPR, SOC 2, ISO 27001) aux contrôles AWS, et génère des rapports d'audit. Cela réduit le travail manuel nécessaire pour préparer les audits." },
+
+{ id:99, level:3, category:"Security", question:"Qu'est-ce que l'AWS Artifact ?", options:["Un service de déploiement de code source","Un dépôt central de rapports de conformité AWS et d'accords légaux accessibles en self-service","Un service de stockage d'artefacts de build (JAR, WAR, Docker images)","Un outil d'analyse de vulnérabilités pour les applications web"], correct:1, explanation:"AWS Artifact est un portail en libre-service qui fournit un accès à la documentation de conformité d'AWS et à des accords légaux. Artifact Reports : rapports de certification (SOC 1/2/3, PCI DSS, ISO, HIPAA, FedRAMP). Artifact Agreements : accords tels que Business Associate Agreement (BAA) pour HIPAA. Gratuit, disponible dans la console AWS. Essentiel pour les audits et la due diligence réglementaire." },
+
+{ id:100, level:3, category:"IAM", question:"Qu'est-ce qu'une Permission Boundary dans AWS IAM ?", options:["Une politique qui définit le maximum de permissions qu'une entité IAM peut avoir","Une politique qui définit les permissions minimales requises","Un pare-feu réseau pour les APIs IAM","Une limite du nombre d'utilisateurs IAM par compte"], correct:0, explanation:"Une Permission Boundary est une politique IAM gérée avancée qui définit les permissions maximales qu'une politique basée sur l'identité peut accorder à une entité IAM (utilisateur ou rôle). Elle ne donne pas de permissions — elle fixe une limite haute. Par exemple, si un rôle a les permissions S3:* mais une Permission Boundary restreinte à S3:GetObject, le rôle ne peut qu'effectuer GetObject." }
+
+]; // fin BASE_QUESTIONS
+
+const CATEGORIES = ["Tous","EC2","S3","VPC","Lambda","RDS","Containers","CloudFront","SQS/SNS","Route53","IAM","Security","Billing","Monitoring","Well-Architected","Global Infrastructure","Migration","Autres Services"];
+
+const CAT_ICONS = { "Tous":"🌐", "EC2":"🖥️", "S3":"🗄️", "VPC":"🔒", "Lambda":"⚡", "RDS":"🛢️", "Containers":"📦", "CloudFront":"🚀", "SQS/SNS":"📨", "Route53":"🌍", "IAM":"👤", "Security":"🛡️", "Billing":"💰", "Monitoring":"📊", "Well-Architected":"🏛️", "Global Infrastructure":"🗺️", "Migration":"🔄", "Autres Services":"⚙️" };
+
+// ============================================================
+// STATE
+// ============================================================
+let allQuestions = [...BASE_QUESTIONS];
+let currentFilter = "Tous";
+let currentLevel = 0; // 0=all, 1=débutant, 2=intermédiaire, 3=avancé
+let quizSize = 20;
+let quizQuestions = [];
+let currentIndex = 0;
+let score = 0;
+let answered = false;
+let reviewFilter = "Tous";
+let sessionResults = [];
+
+const LV_LABELS = { 0:"Tous niveaux", 1:"Débutant", 2:"Intermédiaire", 3:"Avancé" };
+const LV_ICONS  = { 1:"🟢", 2:"🟡", 3:"🔴" };
+const LV_CLASS  = { 1:"lv1", 2:"lv2", 3:"lv3" };
+
+// ============================================================
+// LOCALSTORAGE
+// ============================================================
+function loadCustomQuestions() {
+  try {
+    const saved = localStorage.getItem("aws_custom_questions_v2");
+    if (saved) {
+      const custom = JSON.parse(saved);
+      allQuestions = [...BASE_QUESTIONS, ...custom];
+    }
+  } catch(e) {}
+}
+function saveCustomQuestion(q) {
+  try {
+    const saved = localStorage.getItem("aws_custom_questions_v2");
+    const custom = saved ? JSON.parse(saved) : [];
+    custom.push(q);
+    localStorage.setItem("aws_custom_questions_v2", JSON.stringify(custom));
+    allQuestions = [...BASE_QUESTIONS, ...custom];
+  } catch(e) {}
+}
+
+// ============================================================
+// HISTORY — localStorage
+// ============================================================
+const HIST_KEY = "aws_exam_history_v1";
+
+function getHistory() {
+  try { return JSON.parse(localStorage.getItem(HIST_KEY) || "[]"); } catch(e) { return []; }
+}
+
+function saveExamResult(sessionData) {
+  try {
+    const hist = getHistory();
+    hist.unshift(sessionData); // most recent first
+    if (hist.length > 200) hist.length = 200; // cap at 200 sessions
+    localStorage.setItem(HIST_KEY, JSON.stringify(hist));
+  } catch(e) {}
+}
+
+function clearHistory() {
+  if (!confirm("Supprimer tout l'historique des examens ? Cette action est irréversible.")) return;
+  localStorage.removeItem(HIST_KEY);
+  renderHistory();
+  showToast("🗑️ Historique supprimé.");
+}
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function showSection(name) {
+  document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("section-" + name).classList.add("active");
+  document.getElementById("btn-" + name).classList.add("active");
+  if (name === "review") renderReview();
+  if (name === "history") renderHistory();
+}
+
+// ============================================================
+// FILTER BARS
+// ============================================================
+function renderFilterBars() {
+  renderFilterBar("filter-bar", currentFilter, cat => {
+    currentFilter = cat;
+    renderFilterBars();
+    startQuiz();
+  });
+  renderFilterBar("filter-bar-review", reviewFilter, cat => {
+    reviewFilter = cat;
+    renderFilterBars();
+    renderReview();
+  });
+  updateTotalAvail();
+}
+
+function renderFilterBar(containerId, active, onClick) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+  CATEGORIES.forEach(cat => {
+    const count = cat === "Tous" ? allQuestions.length : allQuestions.filter(q => q.category === cat).length;
+    if (count === 0 && cat !== "Tous") return;
+    const btn = document.createElement("button");
+    btn.className = "filter-btn" + (cat === active ? " active" : "");
+    btn.innerHTML = `${CAT_ICONS[cat]||""} ${cat} <small style="opacity:0.7">${count}</small>`;
+    btn.onclick = () => onClick(cat);
+    container.appendChild(btn);
+  });
+}
+
+function updateTotalAvail() {
+  const pool = getFilteredQuestions(currentFilter, currentLevel);
+  const shown = Math.min(quizSize, pool.length);
+  const el = document.getElementById("total-avail");
+  if (el) el.textContent = `${pool.length} questions disponibles — ${shown} par session`;
+}
+
+// ============================================================
+// QUIZ SIZE
+// ============================================================
+function setSize(n) {
+  quizSize = n;
+  document.querySelectorAll(".size-btn").forEach(b => {
+    b.classList.toggle("active", parseInt(b.dataset.size) === n);
+  });
+  updateTotalAvail();
+  startQuiz();
+}
+
+// ============================================================
+// SHUFFLE
+// ============================================================
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function getFilteredQuestions(filter, level) {
+  let q = filter === "Tous" ? [...allQuestions] : allQuestions.filter(q => q.category === filter);
+  if (level && level > 0) q = q.filter(q => q.level === level);
+  return q;
+}
+
+function setLevel(lv) {
+  currentLevel = lv;
+  document.querySelectorAll(".lv-btn").forEach(b => b.classList.toggle("active", parseInt(b.dataset.lv) === lv));
+  updateTotalAvail();
+  startQuiz();
+}
+
+// ============================================================
+// QUIZ
+// ============================================================
+function startQuiz() {
+  const pool = getFilteredQuestions(currentFilter, currentLevel);
+  const shuffled = shuffle(pool);
+  quizQuestions = shuffled.slice(0, quizSize === 999 ? shuffled.length : quizSize);
+  currentIndex = 0;
+  score = 0;
+  answered = false;
+  sessionResults = [];
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const container = document.getElementById("quiz-container");
+  if (quizQuestions.length === 0) {
+    container.innerHTML = `<div class="empty-state"><div class="icon">🔍</div><p>Aucune question dans cette catégorie.</p></div>`;
+    return;
+  }
+  if (currentIndex >= quizQuestions.length) { renderScore(); return; }
+
+  const q = quizQuestions[currentIndex];
+  const pct = Math.round((currentIndex / quizQuestions.length) * 100);
+  const letters = ["A","B","C","D"];
+  const lvBadge = q.level ? `<span class="lv-badge ${LV_CLASS[q.level]}">${LV_ICONS[q.level]} ${LV_LABELS[q.level]}</span>` : "";
+
+  container.innerHTML = `
+    <div class="quiz-header">
+      <div class="quiz-meta">
+        <span class="quiz-counter">Question ${currentIndex + 1} / ${quizQuestions.length}</span>
+        <span class="quiz-score-live">✅ ${score} correct${score > 1 ? "s" : ""}</span>
+      </div>
+      <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:flex-end">
+        ${lvBadge}
+        <span class="quiz-category-badge">${CAT_ICONS[q.category]||""} ${q.category}</span>
+      </div>
+    </div>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+    <div class="question-card" id="question-card">
+      <div class="question-text">${escapeHTML(q.question)}</div>
+      <div class="options-grid" id="options-grid">
+        ${q.options.map((opt, i) => `
+          <button class="option-btn" id="opt-btn-${i}" onclick="selectAnswer(${i})">
+            <span class="option-letter">${letters[i]}</span>
+            <span>${escapeHTML(opt)}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div id="explanation-area"></div>
+      <div class="kbd-hint">
+        <span>⌨️ Raccourci :</span>
+        <span><span class="kbd">A</span><span class="kbd">B</span><span class="kbd">C</span><span class="kbd">D</span> ou <span class="kbd">1</span><span class="kbd">2</span><span class="kbd">3</span><span class="kbd">4</span> pour répondre</span>
+        <span>· <span class="kbd">Entrée</span> ou <span class="kbd">→</span> pour continuer</span>
+      </div>
+    </div>
+  `;
+  answered = false;
+}
+
+function selectAnswer(chosen) {
+  if (answered) return;
+  answered = true;
+  const q = quizQuestions[currentIndex];
+
+  for (let i = 0; i < q.options.length; i++) {
+    const btn = document.getElementById("opt-btn-" + i);
+    btn.disabled = true;
+    if (i === q.correct) btn.classList.add("correct");
+    else if (i === chosen && chosen !== q.correct) btn.classList.add("wrong");
+  }
+  const isCorrect = chosen === q.correct;
+  sessionResults[currentIndex] = isCorrect;
+  if (isCorrect) score++;
+
+  const expArea = document.getElementById("explanation-area");
+  expArea.innerHTML = `
+    <div class="explanation-box" style="border-left-color: ${isCorrect ? 'var(--green)' : 'var(--red)'}">
+      <strong>${isCorrect ? "✅ Bonne réponse !" : "❌ Mauvaise réponse"}</strong>
+      ${escapeHTML(q.explanation)}
+    </div>
+    <button class="next-btn" onclick="nextQuestion()">
+      ${currentIndex + 1 < quizQuestions.length ? "Question suivante →" : "🏁 Voir le score final"}
+    </button>
+  `;
+
+  const fill = document.querySelector(".progress-bar-fill");
+  if (fill) fill.style.width = Math.round(((currentIndex + 1) / quizQuestions.length) * 100) + "%";
+}
+
+function nextQuestion() {
+  currentIndex++;
+  renderQuestion();
+}
+
+function renderScore() {
+  const container = document.getElementById("quiz-container");
+  const total = quizQuestions.length;
+  const pct = Math.round((score / total) * 100);
+  const wrong = total - score;
+  let emoji = "😔", msg = "Continuez à réviser !";
+  if (pct >= 80) { emoji = "🎉"; msg = "Excellent ! Vous êtes prêt pour l'examen !"; }
+  else if (pct >= 60) { emoji = "👍"; msg = "Bon travail ! Encore un peu de révision."; }
+  else if (pct >= 40) { emoji = "📚"; msg = "Révisez les sections faibles et réessayez."; }
+
+  // --- Save to history ---
+  const sessionData = {
+    id: Date.now(),
+    date: new Date().toISOString(),
+    category: currentFilter,
+    total,
+    score,
+    pct,
+    results: quizQuestions.map((q, i) => ({
+      questionId: q.id,
+      category: q.category,
+      question: q.question,
+      correct: sessionResults[i] !== undefined ? sessionResults[i] : false
+    }))
+  };
+  saveExamResult(sessionData);
+
+  container.innerHTML = `
+    <div class="score-card">
+      <div style="font-size:3rem;margin-bottom:16px">${emoji}</div>
+      <div class="score-circle">
+        <div class="score-number">${pct}%</div>
+        <div class="score-pct">Score</div>
+      </div>
+      <div class="score-title">${msg}</div>
+      <div class="score-subtitle">Catégorie : ${currentFilter} — ${total} question${total > 1?"s":""} — Session ${new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}</div>
+      <div class="score-badges">
+        <div class="score-badge good"><div class="val">${score}</div><div class="lbl">Correctes</div></div>
+        <div class="score-badge bad"><div class="val">${wrong}</div><div class="lbl">Fausses</div></div>
+        <div class="score-badge"><div class="val" style="color:var(--accent)">${total}</div><div class="lbl">Total</div></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px">
+        <button class="restart-btn" onclick="startQuiz()">🔄 Nouvelle session</button>
+        <button class="restart-btn outline" onclick="showSection('history')">📈 Voir l'historique</button>
+        <button class="restart-btn outline" onclick="showSection('review')">📖 Révision</button>
+      </div>
+    </div>
+  `;
+}
+
+// ============================================================
+// HISTORY RENDER
+// ============================================================
+function pctColor(p) {
+  if (p >= 80) return "var(--green)";
+  if (p >= 60) return "#f59e0b";
+  return "var(--red)";
+}
+
+function fmtDate(iso) {
+  const d = new Date(iso);
+  return d.toLocaleDateString("fr-FR", { day:"2-digit", month:"short", year:"numeric" })
+    + " à " + d.toLocaleTimeString("fr-FR", { hour:"2-digit", minute:"2-digit" });
+}
+
+function renderHistory() {
+  const container = document.getElementById("history-container");
+  const hist = getHistory();
+
+  if (hist.length === 0) {
+    container.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:10px;">
+        <div style="font-size:1.3rem;font-weight:700">📈 Historique des examens</div>
+      </div>
+      <div class="empty-state">
+        <div class="icon">📊</div>
+        <p>Aucun examen passé pour l'instant.<br>Lance un quiz pour commencer à suivre ta progression !</p>
+      </div>`;
+    return;
+  }
+
+  // ---- Aggregate stats ----
+  const totalSessions = hist.length;
+  const avgPct = Math.round(hist.reduce((s, h) => s + h.pct, 0) / totalSessions);
+  const bestPct = Math.max(...hist.map(h => h.pct));
+  const totalQAnswered = hist.reduce((s, h) => s + h.total, 0);
+
+  // ---- Per-category aggregation ----
+  const catStats = {}; // { cat: { ok, total } }
+  hist.forEach(session => {
+    session.results.forEach(r => {
+      if (!catStats[r.category]) catStats[r.category] = { ok: 0, total: 0 };
+      catStats[r.category].total++;
+      if (r.correct) catStats[r.category].ok++;
+    });
+  });
+
+  // Sort categories by success rate ascending (worst first)
+  const catSorted = Object.entries(catStats)
+    .map(([cat, s]) => ({ cat, ok: s.ok, total: s.total, pct: Math.round(s.ok / s.total * 100) }))
+    .sort((a, b) => a.pct - b.pct);
+
+  // ---- Most missed questions ----
+  const qMisses = {}; // { questionId: { count, question, category } }
+  hist.forEach(session => {
+    session.results.forEach(r => {
+      if (!r.correct) {
+        if (!qMisses[r.questionId]) qMisses[r.questionId] = { count: 0, question: r.question, category: r.category };
+        qMisses[r.questionId].count++;
+      }
+    });
+  });
+  const missedSorted = Object.values(qMisses).sort((a, b) => b.count - a.count).slice(0, 8);
+
+  // ---- Progression chart (last 20 sessions, oldest→newest) ----
+  const chartData = [...hist].reverse().slice(-20);
+
+  // ---- Build HTML ----
+  container.innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:10px;">
+      <div style="font-size:1.3rem;font-weight:700">📈 Historique des examens</div>
+      <button class="hist-clear-btn" onclick="clearHistory()">🗑️ Effacer l'historique</button>
+    </div>
+
+    <!-- Top stats -->
+    <div class="hist-top-stats">
+      <div class="hist-stat"><div class="val">${totalSessions}</div><div class="lbl">Examens passés</div></div>
+      <div class="hist-stat"><div class="val" style="color:${pctColor(avgPct)}">${avgPct}%</div><div class="lbl">Score moyen</div></div>
+      <div class="hist-stat"><div class="val" style="color:var(--green)">${bestPct}%</div><div class="lbl">Meilleur score</div></div>
+      <div class="hist-stat"><div class="val">${totalQAnswered}</div><div class="lbl">Questions répondues</div></div>
+    </div>
+
+    <!-- Progression chart -->
+    <div class="progress-chart-wrap">
+      <div class="section-title">📉 Progression (${chartData.length} dernières sessions)</div>
+      ${chartData.length < 2
+        ? `<div class="chart-no-data">Passe au moins 2 examens pour voir la courbe de progression.</div>`
+        : `<div class="chart-bars">
+            ${chartData.map(s => {
+              const h = Math.max(4, Math.round(s.pct * 0.76));
+              const col = pctColor(s.pct);
+              const d = new Date(s.date);
+              const lbl = d.toLocaleDateString("fr-FR",{day:"2-digit",month:"2-digit"});
+              return `<div class="chart-bar-col" title="${fmtDate(s.date)} — ${s.pct}% (${s.score}/${s.total})">
+                <div class="chart-bar" style="height:${h}px;background:${col};"></div>
+                <div class="chart-bar-lbl">${s.pct}%</div>
+                <div class="chart-bar-lbl" style="font-size:0.58rem">${lbl}</div>
+              </div>`;
+            }).join("")}
+          </div>`
+      }
+    </div>
+
+    <!-- Points faibles par catégorie -->
+    <div class="section-title">⚠️ Points faibles par catégorie</div>
+    <div class="weakness-grid">
+      ${catSorted.map(c => {
+        const col = pctColor(c.pct);
+        return `<div class="weakness-row">
+          <div class="weakness-cat">${CAT_ICONS[c.cat]||""} ${c.cat}</div>
+          <div class="weakness-bar-wrap">
+            <div class="weakness-bar-fill" style="width:${c.pct}%;background:${col}"></div>
+          </div>
+          <div class="weakness-pct" style="color:${col}">${c.pct}%</div>
+          <div class="weakness-count">${c.ok}/${c.total}</div>
+        </div>`;
+      }).join("")}
+    </div>
+
+    <!-- Questions les plus ratées -->
+    ${missedSorted.length > 0 ? `
+    <div class="section-title" style="margin-top:8px">❌ Questions les plus ratées</div>
+    <div style="margin-bottom:32px">
+      ${missedSorted.map(m => `
+        <div class="missed-card">
+          <div class="missed-count-badge"><div class="n">${m.count}</div><div class="l">raté${m.count>1?"s":""}</div></div>
+          <div class="missed-body">
+            <div class="missed-q">${escapeHTML(m.question)}</div>
+            <span class="missed-cat">${CAT_ICONS[m.category]||""} ${m.category}</span>
+          </div>
+        </div>`).join("")}
+    </div>` : ""}
+
+    <!-- Liste des sessions -->
+    <div class="section-title">🗂️ Détail des ${hist.length} sessions</div>
+    <div id="sessions-list">
+      ${hist.map((s, idx) => {
+        const col = pctColor(s.pct);
+        const d = fmtDate(s.date);
+        const catLabel = s.category === "Tous" ? "Toutes catégories" : s.category;
+        const okCount = s.results.filter(r => r.correct).length;
+        const koCount = s.total - okCount;
+        return `
+        <div class="session-card" id="sess-${idx}">
+          <div class="session-header" onclick="toggleSession(${idx})">
+            <div class="session-score-circle" style="border-color:${col}">
+              <div class="pct" style="color:${col}">${s.pct}%</div>
+              <div class="lbl" style="color:${col}">${s.score}/${s.total}</div>
+            </div>
+            <div class="session-info">
+              <div class="session-date">${d}</div>
+              <div class="session-meta">${catLabel} · ${s.total} questions · ✅ ${okCount} correctes · ❌ ${koCount} fausses</div>
+            </div>
+            <span class="session-toggle" id="tog-${idx}">▼</span>
+          </div>
+          <div class="session-details" id="det-${idx}">
+            <div class="session-q-list">
+              ${s.results.map((r, qi) => `
+                <div class="session-q-item ${r.correct?"ok":"ko"}">
+                  <span class="session-q-icon">${r.correct?"✅":"❌"}</span>
+                  <div>
+                    <div style="font-weight:600;margin-bottom:2px">${escapeHTML(r.question)}</div>
+                    <span style="font-size:0.74rem;padding:1px 7px;border-radius:8px;background:var(--blue-bg);color:var(--blue);border:1px solid rgba(59,130,246,0.25)">${CAT_ICONS[r.category]||""} ${r.category}</span>
+                  </div>
+                </div>`).join("")}
+            </div>
+          </div>
+        </div>`;
+      }).join("")}
+    </div>
+  `;
+}
+
+function toggleSession(idx) {
+  const det = document.getElementById("det-" + idx);
+  const tog = document.getElementById("tog-" + idx);
+  if (!det) return;
+  const isOpen = det.classList.contains("open");
+  det.classList.toggle("open", !isOpen);
+  tog.classList.toggle("open", !isOpen);
+}
+
+// ============================================================
+// REVIEW
+// ============================================================
+function renderReview() {
+  const container = document.getElementById("review-container");
+  const questions = getFilteredQuestions(reviewFilter, 0);
+  const letters = ["A","B","C","D"];
+  document.getElementById("review-count").textContent = `${questions.length} question${questions.length > 1?"s":""}`;
+
+  if (questions.length === 0) {
+    container.innerHTML = `<div class="empty-state"><div class="icon">🔍</div><p>Aucune question dans cette catégorie.</p></div>`;
+    return;
+  }
+  container.innerHTML = questions.map((q, idx) => `
+    <div class="review-card">
+      <div class="review-q-header">
+        <div style="display:flex;flex-direction:column;gap:5px;flex-shrink:0">
+          <span class="review-qnum">#${idx+1} · ${CAT_ICONS[q.category]||""} ${q.category}</span>
+          ${q.level ? `<span class="lv-badge ${LV_CLASS[q.level]}" style="align-self:flex-start">${LV_ICONS[q.level]} ${LV_LABELS[q.level]}</span>` : ""}
+        </div>
+        <div class="review-question">${escapeHTML(q.question)}</div>
+      </div>
+      <div class="review-options">
+        ${q.options.map((opt, i) => `
+          <div class="review-option${i===q.correct?" correct-ans":""}">
+            <span style="min-width:22px;font-weight:700">${letters[i]}${i===q.correct?" ✓":""}</span>
+            <span>${escapeHTML(opt)}</span>
+          </div>
+        `).join("")}
+      </div>
+      <div class="review-explanation">💡 ${escapeHTML(q.explanation)}</div>
+    </div>
+  `).join("");
+}
+
+// ============================================================
+// ADD QUESTION MODAL
+// ============================================================
+function openModal() {
+  const sel = document.getElementById("new-category");
+  sel.innerHTML = CATEGORIES.filter(c=>c!=="Tous").map(c=>`<option value="${c}">${c}</option>`).join("");
+  document.getElementById("new-question").value = "";
+  ["opt-0","opt-1","opt-2","opt-3"].forEach(id => document.getElementById(id).value = "");
+  document.querySelectorAll(".correct-radio").forEach(r => r.checked = false);
+  document.getElementById("new-explanation").value = "";
+  document.getElementById("modal-overlay").classList.add("open");
+}
+function closeModal() { document.getElementById("modal-overlay").classList.remove("open"); }
+function closeModalOutside(e) { if (e.target===document.getElementById("modal-overlay")) closeModal(); }
+
+function saveQuestion() {
+  const category = document.getElementById("new-category").value;
+  const question = document.getElementById("new-question").value.trim();
+  const opts = ["opt-0","opt-1","opt-2","opt-3"].map(id => document.getElementById(id).value.trim());
+  const correctRadio = document.querySelector(".correct-radio:checked");
+  const explanation = document.getElementById("new-explanation").value.trim();
+  if (!question) return showToast("⚠️ Veuillez saisir la question.", "#e67e22");
+  if (opts.some(o=>!o)) return showToast("⚠️ Veuillez remplir les 4 options.", "#e67e22");
+  if (!correctRadio) return showToast("⚠️ Veuillez sélectionner la bonne réponse.", "#e67e22");
+  if (!explanation) return showToast("⚠️ Veuillez saisir l'explication.", "#e67e22");
+  const newQ = { id: Date.now(), category, question, options: opts, correct: parseInt(correctRadio.value), explanation };
+  saveCustomQuestion(newQ);
+  closeModal();
+  renderFilterBars();
+  startQuiz();
+  showToast("✅ Question ajoutée avec succès !");
+}
+
+// ============================================================
+// TOAST
+// ============================================================
+function showToast(msg, color) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.style.background = color || "var(--green)";
+  t.style.display = "block";
+  setTimeout(() => { t.style.display = "none"; }, 3000);
+}
+
+// ============================================================
+// UTILS
+// ============================================================
+function escapeHTML(str) {
+  return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+// ============================================================
+// KEYBOARD SHORTCUTS
+// ============================================================
+document.addEventListener("keydown", e => {
+  // Don't fire when typing in an input/textarea
+  if (["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName)) return;
+
+  const map = { a:0, b:1, c:2, d:3, "1":0, "2":1, "3":2, "4":3 };
+  const key = e.key.toLowerCase();
+
+  if (!answered && map[key] !== undefined) {
+    selectAnswer(map[key]);
+    return;
+  }
+  if (answered && (e.key === "Enter" || e.key === "ArrowRight")) {
+    const btn = document.querySelector(".next-btn");
+    if (btn) btn.click();
+  }
+});
+
+// ============================================================
+// ONBOARDING BANNER
+// ============================================================
+function renderOnboardBanner() {
+  const wrap = document.getElementById("onboard-banner-wrap");
+  if (!wrap) return;
+  const dismissed = localStorage.getItem("aws_onboard_dismissed");
+  if (dismissed) { wrap.innerHTML = ""; return; }
+  const hist = getHistory();
+  wrap.innerHTML = `
+    <div class="onboard-banner">
+      <div class="onboard-icon">👋</div>
+      <div style="flex:1">
+        <div class="onboard-title">Bienvenue ! Tu débutes sur AWS ?</div>
+        <div class="onboard-text">
+          Commence par le filtre <strong style="color:#22c55e">🟢 Débutant</strong> — il regroupe les concepts fondamentaux (EC2, S3, IAM, Lambda…).<br>
+          Passe à <strong style="color:#f59e0b">🟡 Intermédiaire</strong> une fois les bases maîtrisées, puis <strong style="color:#ef4444">🔴 Avancé</strong> avant l'examen.<br>
+          <span style="font-size:0.8rem;margin-top:4px;display:block">💡 Astuce : utilise les touches <strong>A B C D</strong> ou <strong>1 2 3 4</strong> pour répondre au clavier, et <strong>Entrée</strong> pour passer à la suite.</span>
+        </div>
+      </div>
+      <button class="onboard-close" onclick="dismissOnboard()" title="Fermer">✕</button>
+    </div>`;
+}
+
+function dismissOnboard() {
+  localStorage.setItem("aws_onboard_dismissed", "1");
+  const wrap = document.getElementById("onboard-banner-wrap");
+  if (wrap) wrap.innerHTML = "";
+}
+
+// ============================================================
+// INIT
+// ============================================================
+loadCustomQuestions();
+renderFilterBars();
+renderOnboardBanner();
+startQuiz();
+</script>
+</body>
+</html>
