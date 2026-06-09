@@ -798,6 +798,60 @@ function updateChronoDisplay(seconds) {
   el.className = 'exam-timer' + (seconds < 600 ? ' danger' : '');
 }
 
+function confirmSubmitExam() {
+  if (!examState) return;
+  const total = examState.questions.length;
+  const answered = Object.keys(examState.answers).length;
+  const unanswered = total - answered;
+  const msg = unanswered > 0
+    ? `${unanswered} question(s) sans réponse. Terminer quand même ?`
+    : "Terminer l'examen ?";
+  if (!confirm(msg)) return;
+  submitExam();
+}
+
+function submitExam() {
+  stopChrono();
+  const timeUsed = (90 * 60) - examState.timeRemaining;
+
+  const results = examState.questions.map((q, i) => ({
+    ...q,
+    userAnswer: examState.answers[i] !== undefined ? examState.answers[i] : -1,
+    isCorrect: examState.answers[i] === q.correct
+  }));
+
+  const correctCount = results.filter(r => r.isCorrect).length;
+  const score1000 = Math.round((correctCount / results.length) * 1000);
+  const pass = score1000 >= 700;
+
+  const domainScores = {};
+  Object.keys(DOMAIN_MAP).forEach(domain => {
+    const domainQs = results.filter(r => r._domain === domain);
+    const correct = domainQs.filter(r => r.isCorrect).length;
+    domainScores[domain] = {
+      correct,
+      total: domainQs.length,
+      pct: domainQs.length ? Math.round((correct / domainQs.length) * 100) : 0
+    };
+  });
+
+  const session = {
+    date: new Date().toISOString(),
+    score1000,
+    pass,
+    domainScores,
+    timeUsed,
+    correct: correctCount,
+    total: results.length,
+    results,
+    exam: true
+  };
+
+  saveExamResult(session);
+  clearExamState();
+  renderExamResults(session);
+}
+
 // ============================================================
 // STATE
 // ============================================================
