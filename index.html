@@ -242,6 +242,54 @@
     .question-card { padding: 18px; }
     .score-card { padding: 28px 14px; }
   }
+
+  /* ===== MODE EXAMEN ===== */
+  .exam-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
+  .exam-timer { font-size: 1.8rem; font-weight: 800; color: var(--accent); font-family: monospace; letter-spacing: 2px; }
+  .exam-timer.danger { color: var(--red); animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.5; } }
+  .exam-domain-badge { font-size: 0.75rem; padding: 3px 10px; border-radius: 12px; background: rgba(255,153,0,0.15); color: var(--accent); border: 1px solid rgba(255,153,0,0.4); font-weight: 700; }
+  .exam-progress-dots { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 20px; }
+  .exam-dot { width: 14px; height: 14px; border-radius: 3px; border: 1.5px solid var(--border); background: var(--surface2); cursor: pointer; transition: all 0.15s; flex-shrink: 0; }
+  .exam-dot.answered { background: var(--accent); border-color: var(--accent); }
+  .exam-dot.bookmarked { background: var(--blue); border-color: var(--blue); }
+  .exam-dot.current { outline: 2px solid var(--text); outline-offset: 1px; }
+  .exam-nav { display: flex; gap: 10px; align-items: center; margin-top: 18px; flex-wrap: wrap; }
+  .exam-nav-btn { background: var(--surface2); border: 1.5px solid var(--border); color: var(--text); padding: 10px 20px; border-radius: 8px; cursor: pointer; font-size: 0.9rem; font-weight: 600; transition: all 0.2s; }
+  .exam-nav-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .exam-nav-btn:disabled { opacity: 0.35; cursor: default; }
+  .exam-bookmark-btn { background: transparent; border: 1.5px solid var(--border); color: var(--muted); padding: 10px 16px; border-radius: 8px; cursor: pointer; font-size: 0.9rem; transition: all 0.2s; }
+  .exam-bookmark-btn.active { border-color: var(--blue); color: var(--blue); background: var(--blue-bg); }
+  .exam-submit-btn { margin-left: auto; background: var(--green); color: #000; border: none; padding: 10px 22px; border-radius: 8px; font-size: 0.9rem; font-weight: 700; cursor: pointer; transition: all 0.2s; }
+  .exam-submit-btn:hover { background: #16a34a; }
+  .option-btn.exam-selected { border-color: var(--blue); background: var(--blue-bg); color: var(--blue); }
+  .option-btn.exam-selected .option-letter { background: var(--blue); color: #fff; }
+
+  /* Résultats examen */
+  .exam-result-wrap { text-align: center; }
+  .exam-score-circle { width: 160px; height: 160px; border-radius: 50%; margin: 0 auto 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 6px solid; }
+  .exam-score-circle.pass { border-color: var(--green); }
+  .exam-score-circle.fail { border-color: var(--red); }
+  .exam-score-num { font-size: 2.4rem; font-weight: 800; line-height: 1; }
+  .exam-score-circle.pass .exam-score-num { color: var(--green); }
+  .exam-score-circle.fail .exam-score-num { color: var(--red); }
+  .exam-verdict { font-size: 1rem; font-weight: 700; margin-top: 6px; }
+  .exam-score-circle.pass .exam-verdict { color: var(--green); }
+  .exam-score-circle.fail .exam-verdict { color: var(--red); }
+  .exam-result-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 6px; }
+  .exam-result-sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 28px; }
+  .exam-domain-bars { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 24px; text-align: left; }
+  .exam-domain-row { margin-bottom: 14px; }
+  .exam-domain-row:last-child { margin-bottom: 0; }
+  .exam-domain-label { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; }
+  .exam-domain-pct { font-weight: 800; }
+  .exam-bar-wrap { background: var(--surface2); border-radius: 4px; height: 10px; overflow: hidden; }
+  .exam-bar-fill { height: 100%; border-radius: 4px; transition: width 0.6s ease; }
+  .exam-result-stats { display: flex; justify-content: center; gap: 16px; margin-bottom: 28px; flex-wrap: wrap; }
+  .exam-stat-box { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 20px; text-align: center; min-width: 100px; }
+  .exam-stat-box .val { font-size: 1.6rem; font-weight: 800; color: var(--accent); }
+  .exam-stat-box .lbl { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-top: 3px; }
+  .exam-result-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 </style>
 </head>
 <body>
