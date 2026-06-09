@@ -303,6 +303,7 @@
     <button class="nav-btn active" id="btn-quiz" onclick="showSection('quiz')">🎯 <span>Quiz</span></button>
     <button class="nav-btn" id="btn-history" onclick="showSection('history')">📈 <span>Historique</span></button>
     <button class="nav-btn" id="btn-review" onclick="showSection('review')">📖 <span>Révision</span></button>
+    <button class="nav-btn" id="btn-exam" onclick="showSection('exam')">🎓 <span>Examen</span></button>
     <button class="nav-btn" id="btn-add" onclick="openModal()">➕ <span>Ajouter</span></button>
   </nav>
 </header>
@@ -345,6 +346,10 @@
       <div class="filter-bar" id="filter-bar-review"></div>
     </div>
     <div id="review-container"></div>
+  </div>
+
+  <div class="section" id="section-exam">
+    <div id="exam-container"></div>
   </div>
 </main>
 
@@ -686,6 +691,7 @@ function showSection(name) {
   document.getElementById("btn-" + name).classList.add("active");
   if (name === "review") renderReview();
   if (name === "history") renderHistory();
+  if (name === "exam") initExamSection();
 }
 
 // ============================================================
