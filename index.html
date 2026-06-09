@@ -770,6 +770,34 @@ function examToggleBookmark(idx) {
   renderExamQuestion(examState.currentIndex);
 }
 
+function startChrono(seconds) {
+  stopChrono();
+  updateChronoDisplay(seconds);
+  examTimer = setInterval(() => {
+    seconds--;
+    examState.timeRemaining = seconds;
+    saveExamState(examState);
+    updateChronoDisplay(seconds);
+    if (seconds <= 0) {
+      stopChrono();
+      submitExam();
+    }
+  }, 1000);
+}
+
+function stopChrono() {
+  if (examTimer) { clearInterval(examTimer); examTimer = null; }
+}
+
+function updateChronoDisplay(seconds) {
+  const el = document.getElementById('exam-timer');
+  if (!el) return;
+  const m = Math.floor(seconds / 60);
+  const s = seconds % 60;
+  el.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  el.className = 'exam-timer' + (seconds < 600 ? ' danger' : '');
+}
+
 // ============================================================
 // STATE
 // ============================================================
