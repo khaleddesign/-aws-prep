@@ -852,6 +852,61 @@ function submitExam() {
   renderExamResults(session);
 }
 
+function renderExamResults(session) {
+  window._lastExamSession = session;
+  const { score1000, pass, domainScores, timeUsed, correct, total, results } = session;
+  const m = Math.floor(timeUsed / 60);
+  const s = timeUsed % 60;
+  const timeStr = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  const unanswered = results.filter(r => r.userAnswer === -1).length;
+  const wrong = total - correct - unanswered;
+
+  const domainBarsHTML = Object.entries(domainScores).map(([domain, ds]) => {
+    const color = ds.pct >= 70 ? 'var(--green)' : ds.pct >= 50 ? '#f59e0b' : 'var(--red)';
+    return `
+      <div class="exam-domain-row">
+        <div class="exam-domain-label">
+          <span>${domain}</span>
+          <span class="exam-domain-pct" style="color:${color}">${ds.pct}% (${ds.correct}/${ds.total})</span>
+        </div>
+        <div class="exam-bar-wrap">
+          <div class="exam-bar-fill" style="width:${ds.pct}%;background:${color}"></div>
+        </div>
+      </div>`;
+  }).join('');
+
+  const wrongAnswers = results.filter(r => !r.isCorrect);
+
+  document.getElementById('exam-container').innerHTML = `
+    <div class="exam-result-wrap">
+      <div class="exam-score-circle ${pass ? 'pass' : 'fail'}">
+        <div class="exam-score-num">${score1000}</div>
+        <div class="exam-verdict">${pass ? '✅ PASS' : '❌ FAIL'}</div>
+      </div>
+      <div class="exam-result-title">${pass ? 'Félicitations !' : "Continue à t'entraîner"}</div>
+      <div class="exam-result-sub">Score ${score1000}/1000 — Seuil de réussite : 700 pts</div>
+
+      <div class="exam-domain-bars">
+        <div class="section-title">📊 Score par domaine</div>
+        ${domainBarsHTML}
+      </div>
+
+      <div class="exam-result-stats">
+        <div class="exam-stat-box"><div class="val">${correct}</div><div class="lbl">Correctes</div></div>
+        <div class="exam-stat-box"><div class="val">${wrong}</div><div class="lbl">Incorrectes</div></div>
+        <div class="exam-stat-box"><div class="val">${unanswered}</div><div class="lbl">Sans réponse</div></div>
+        <div class="exam-stat-box"><div class="val">${timeStr}</div><div class="lbl">Temps utilisé</div></div>
+      </div>
+
+      <div class="exam-result-actions">
+        ${wrongAnswers.length > 0 ? `<button class="restart-btn outline" onclick="reviewExamErrors(window._lastExamSession.results.filter(r=>!r.isCorrect))">📖 Revoir les ${wrongAnswers.length} erreurs</button>` : ''}
+        <button class="restart-btn" onclick="startExam()">🔄 Nouvel examen</button>
+        <button class="restart-btn outline" onclick="showSection('history')">📈 Voir l'historique</button>
+      </div>
+    </div>
+  `;
+}
+
 // ============================================================
 // STATE
 // ============================================================
