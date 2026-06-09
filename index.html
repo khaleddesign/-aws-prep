@@ -665,6 +665,112 @@ function selectExamQuestions() {
 }
 
 // ============================================================
+// EXAM MODE — DÉMARRAGE ET RENDU
+// ============================================================
+function initExamSection() {
+  const saved = loadExamState();
+  if (saved && saved.questions && saved.questions.length > 0) {
+    if (confirm("Un examen est en cours. Reprendre ?")) {
+      examState = saved;
+      renderExamQuestion(examState.currentIndex);
+      startChrono(examState.timeRemaining);
+      return;
+    } else {
+      clearExamState();
+    }
+  }
+  startExam();
+}
+
+function startExam() {
+  const questions = selectExamQuestions();
+  examState = {
+    questions,
+    answers: {},
+    bookmarks: [],
+    currentIndex: 0,
+    timeRemaining: 90 * 60,
+    startedAt: Date.now()
+  };
+  saveExamState(examState);
+  renderExamQuestion(0);
+  startChrono(examState.timeRemaining);
+}
+
+function renderExamQuestion(idx) {
+  examState.currentIndex = idx;
+  saveExamState(examState);
+
+  const q = examState.questions[idx];
+  const total = examState.questions.length;
+  const isBookmarked = examState.bookmarks.includes(idx);
+  const userAnswer = examState.answers[idx] !== undefined ? examState.answers[idx] : -1;
+
+  const dotsHTML = examState.questions.map((_, i) => {
+    let cls = 'exam-dot';
+    if (i === idx) cls += ' current';
+    else if (examState.bookmarks.includes(i)) cls += ' bookmarked';
+    else if (examState.answers[i] !== undefined) cls += ' answered';
+    return `<div class="${cls}" title="Q${i+1}" onclick="renderExamQuestion(${i})"></div>`;
+  }).join('');
+
+  const optionsHTML = q.options.map((opt, i) => {
+    const sel = userAnswer === i ? ' exam-selected' : '';
+    return `<button class="option-btn${sel}" onclick="examSelectAnswer(${i})">
+      <span class="option-letter">${String.fromCharCode(65 + i)}</span>
+      ${opt}
+    </button>`;
+  }).join('');
+
+  document.getElementById('exam-container').innerHTML = `
+    <div class="exam-header">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div id="exam-timer" class="exam-timer">--:--</div>
+        <span class="exam-domain-badge">${q._domain}</span>
+      </div>
+      <span style="color:var(--muted);font-size:0.88rem;">Q ${idx + 1} / ${total}</span>
+    </div>
+    <div class="exam-progress-dots">${dotsHTML}</div>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${((idx + 1) / total) * 100}%"></div></div>
+    <div class="question-card">
+      <div class="question-text">${q.question}</div>
+      <div class="options-grid">${optionsHTML}</div>
+    </div>
+    <div class="exam-nav">
+      <button class="exam-nav-btn" onclick="examNav(-1)" ${idx === 0 ? 'disabled' : ''}>← Précédent</button>
+      <button class="exam-bookmark-btn ${isBookmarked ? 'active' : ''}" onclick="examToggleBookmark(${idx})">🔖 ${isBookmarked ? 'Marquée' : 'Marquer'}</button>
+      <button class="exam-nav-btn" onclick="examNav(1)" ${idx === total - 1 ? 'disabled' : ''}>Suivant →</button>
+      <button class="exam-submit-btn" onclick="confirmSubmitExam()">✅ Terminer l'examen</button>
+    </div>
+  `;
+
+  updateChronoDisplay(examState.timeRemaining);
+}
+
+function examSelectAnswer(optIndex) {
+  if (!examState) return;
+  examState.answers[examState.currentIndex] = optIndex;
+  saveExamState(examState);
+  renderExamQuestion(examState.currentIndex);
+}
+
+function examNav(delta) {
+  if (!examState) return;
+  const next = examState.currentIndex + delta;
+  if (next < 0 || next >= examState.questions.length) return;
+  renderExamQuestion(next);
+}
+
+function examToggleBookmark(idx) {
+  if (!examState) return;
+  const pos = examState.bookmarks.indexOf(idx);
+  if (pos === -1) examState.bookmarks.push(idx);
+  else examState.bookmarks.splice(pos, 1);
+  saveExamState(examState);
+  renderExamQuestion(examState.currentIndex);
+}
+
+// ============================================================
 // STATE
 // ============================================================
 let allQuestions = [...BASE_QUESTIONS];
