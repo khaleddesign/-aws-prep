@@ -630,7 +630,7 @@ const DOMAIN_COUNTS = {
   "Cloud Concepts": 16,
   "Security & Compliance": 19,
   "Cloud Technology & Services": 22,
-  "Billing & Support": 8
+  "Billing & Support": 7
 };
 
 const EXAM_STATE_KEY = "aws_exam_inprogress_v1";
@@ -816,18 +816,19 @@ function submitExam() {
 
   const results = examState.questions.map((q, i) => ({
     ...q,
+    questionId: q.id,
     userAnswer: examState.answers[i] !== undefined ? examState.answers[i] : -1,
-    isCorrect: examState.answers[i] === q.correct
+    correct: examState.answers[i] === q.correct
   }));
 
-  const correctCount = results.filter(r => r.isCorrect).length;
+  const correctCount = results.filter(r => r.correct).length;
   const score1000 = Math.round((correctCount / results.length) * 1000);
   const pass = score1000 >= 700;
 
   const domainScores = {};
   Object.keys(DOMAIN_MAP).forEach(domain => {
     const domainQs = results.filter(r => r._domain === domain);
-    const correct = domainQs.filter(r => r.isCorrect).length;
+    const correct = domainQs.filter(r => r.correct).length;
     domainScores[domain] = {
       correct,
       total: domainQs.length,
@@ -843,6 +844,8 @@ function submitExam() {
     timeUsed,
     correct: correctCount,
     total: results.length,
+    score: correctCount,
+    pct: Math.round((correctCount / results.length) * 100),
     results,
     exam: true
   };
@@ -875,7 +878,7 @@ function renderExamResults(session) {
       </div>`;
   }).join('');
 
-  const wrongAnswers = results.filter(r => !r.isCorrect);
+  const wrongAnswers = results.filter(r => !r.correct);
 
   document.getElementById('exam-container').innerHTML = `
     <div class="exam-result-wrap">
@@ -899,7 +902,7 @@ function renderExamResults(session) {
       </div>
 
       <div class="exam-result-actions">
-        ${wrongAnswers.length > 0 ? `<button class="restart-btn outline" onclick="reviewExamErrors(window._lastExamSession.results.filter(r=>!r.isCorrect))">📖 Revoir les ${wrongAnswers.length} erreurs</button>` : ''}
+        ${wrongAnswers.length > 0 ? `<button class="restart-btn outline" onclick="reviewExamErrors(window._lastExamSession.results.filter(r=>!r.correct))">📖 Revoir les ${wrongAnswers.length} erreurs</button>` : ''}
         <button class="restart-btn" onclick="startExam()">🔄 Nouvel examen</button>
         <button class="restart-btn outline" onclick="showSection('history')">📈 Voir l'historique</button>
       </div>
